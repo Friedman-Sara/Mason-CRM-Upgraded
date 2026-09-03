@@ -32,12 +32,8 @@ class CustomersService {
     }
 
     public async getCustomerById(customerId: number): Promise<CustomerData> {
-        const url = `http://localhost:3002/api/customer/${customerId}`;
+        const url = appConfig.getOneCustomerUrl.replace(":customerId", customerId.toString());
         const response = await axios.get<CustomerData>(url);
-        console.log(response.data, " data from customerService");
-        console.log(customerId, " customerId from customerService");
-
-    
         return response.data;
     }
 
@@ -56,13 +52,11 @@ class CustomersService {
     public async addPaymentToCustomer(customerId: number, paymentData: any): Promise<void> {
         const url = appConfig.addPaymentToCustomer.replace(":customerId", customerId.toString());
         await axios.post(url, paymentData);
-        console.log("Payment added successfully.");
     }
 
     public async addExpenseToCustomer(customerId: number, expenseData: any): Promise<void> {
         const url = appConfig.addExpenseToCustomer.replace(":customerId", customerId.toString());
         await axios.post(url, expenseData);
-        console.log("Expense added successfully.");
     }
 
     public async fetchBalancePerMonth(userId: number): Promise<{months: string[], values: number[]}> {
@@ -94,18 +88,18 @@ class CustomersService {
                     "Content-Type": "multipart/form-data",
                 },
             });
-            console.log("Document added successfully.");
         } catch (error) {
             console.error("Error adding document:", error);
             throw error;
         }
     }
    public async deleteDocument(customerId: number, documentId: number): Promise<{ success: boolean, message: string }> {
-        const url = `http://localhost:3002/api/customer/${customerId}/document/${documentId}`;
+        const url = appConfig.deleteDocumentUrl
+            .replace(":customerId", customerId.toString())
+            .replace(":documentId", documentId.toString());
         
         try {
             const response = await axios.delete<{ success: boolean, message: string, deletedDocumentId: number }>(url);
-            console.log("Document deleted successfully.");
             return {
                 success: response.data.success,
                 message: response.data.message

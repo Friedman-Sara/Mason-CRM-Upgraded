@@ -6,6 +6,16 @@
   direction: rtl;
 }
 
+.Home .dashboard-alert {
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--warning-light, #fbbf24);
+  border-radius: var(--radius-md);
+  background: #fffbeb;
+  color: #92400e;
+  font-weight: 500;
+}
+
 /* Dashboard Header */
 .Home .dashboard-header {
   display: flex;
@@ -43,7 +53,7 @@
 }
 
 .Home .stat-card {
-  background: white;
+  background: var(--surface, white);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
@@ -140,7 +150,7 @@
 }
 
 .Home .action-card {
-  background: white;
+  background: var(--surface, white);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
   box-shadow: var(--shadow-sm);
@@ -192,11 +202,16 @@
 }
 
 .Home .activity-card {
-  background: white;
+  background: var(--surface, white);
   border-radius: var(--radius-lg);
   padding: 3rem;
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--gray-200, #e2e8f0);
+}
+
+body.dark-mode .Home .dashboard-alert {
+  background: #1f2937;
+  color: var(--warning);
 }
 
 .Home .activity-placeholder {
@@ -222,13 +237,28 @@
 }
 
 @media (max-width: 768px) {
+  .Home {
+    padding-bottom: 1rem;
+  }
+
   .Home .dashboard-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    margin-bottom: 1.25rem;
+  }
+
+  .Home .header-actions,
+  .Home .header-actions button {
+    width: 100%;
   }
 
   .Home .welcome-section h1 {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
+  }
+
+  .Home .welcome-section p,
+  .Home .section-header p {
+    font-size: 0.9rem;
   }
 
   .Home .stats-grid {
@@ -242,25 +272,32 @@
   }
 
   .Home .stat-card {
-    padding: 1.25rem;
+    padding: 1rem;
+    gap: 1rem;
   }
 
   .Home .action-card {
-    padding: 1.5rem;
+    padding: 1.125rem;
+    min-height: 118px;
   }
 
   .Home .activity-card {
-    padding: 2rem;
+    padding: 1rem;
+  }
+
+  .Home .activity-placeholder {
+    padding: 1rem;
   }
 }
 
 @media (max-width: 480px) {
   .Home .welcome-section h1 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
   }
 
   .Home .stat-value {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
   }
 
   .Home .stat-icon {

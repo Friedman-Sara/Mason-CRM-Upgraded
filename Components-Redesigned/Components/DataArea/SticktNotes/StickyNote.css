@@ -1,0 +1,302 @@
+/* ============================================
+   Sticky Note — Individual note card
+   ============================================ */
+.sticky-note {
+    position: absolute;
+    min-width: 150px;
+    min-height: 100px;
+    max-width: 400px;
+    max-height: 400px;
+    padding: 10px;
+    border-radius: var(--radius-sm, 8px);
+    box-shadow: var(--shadow-md);
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+    font-family: var(--font-body);
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(30, 27, 22, 0.08);
+}
+
+.sticky-note:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+}
+
+.sticky-note.dragging {
+    box-shadow: var(--shadow-lg);
+    transform: rotate(1.5deg);
+    z-index: 1000;
+}
+
+.sticky-note.resizing {
+    box-shadow: var(--shadow-md);
+}
+
+/* Action buttons */
+.note-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 8px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.sticky-note:hover .note-controls {
+    opacity: 1;
+}
+
+.color-btn,
+.delete-btn {
+    background: rgba(255, 255, 255, 0.75);
+    border: none;
+    border-radius: var(--radius-sm, 6px);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast);
+}
+
+.color-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.delete-btn {
+    color: var(--error, #ae4430);
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.delete-btn:hover {
+    background: rgba(174, 68, 48, 0.14);
+}
+
+/* Color picker */
+.color-picker {
+    position: absolute;
+    top: 35px;
+    right: 8px;
+    background: var(--surface, white);
+    border-radius: var(--radius-sm, 8px);
+    padding: 8px;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    z-index: 1001;
+    border: 1px solid var(--gray-200, #e6e1d5);
+}
+
+.color-option {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(30, 27, 22, 0.1);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.color-option:hover {
+    transform: scale(1.12);
+    border-color: rgba(30, 27, 22, 0.3);
+}
+
+/* Title */
+.note-title {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.78);
+    margin-bottom: 8px;
+    padding: 4px;
+    border-radius: var(--radius-sm, 4px);
+    user-select: text;
+    cursor: text;
+    resize: none;
+    font-family: inherit;
+}
+
+.note-title:focus {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.note-title::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-weight: normal;
+}
+
+/* Content */
+.note-content {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.7);
+    flex: 1;
+    resize: none;
+    padding: 4px;
+    border-radius: var(--radius-sm, 4px);
+    user-select: text;
+    cursor: text;
+    line-height: 1.45;
+    font-family: inherit;
+}
+
+.note-content:focus {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.note-content::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+/* Resize handle */
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    background: rgba(0, 0, 0, 0.1);
+    cursor: se-resize;
+    border-radius: 8px 0 8px 0;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.sticky-note:hover .resize-handle {
+    opacity: 1;
+}
+
+.resize-handle:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.resize-handle::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-bottom: 6px solid rgba(0, 0, 0, 0.3);
+}
+
+/* Entrance */
+@keyframes noteAppear {
+    from { opacity: 0; transform: scale(0.85) rotate(-3deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.sticky-note {
+    animation: noteAppear 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Responsive — touch-friendly controls */
+@media (max-width: 768px) {
+    .sticky-note {
+        min-width: 140px;
+        min-height: 100px;
+        max-width: calc(100vw - 40px);
+        max-height: 350px;
+        padding: 8px;
+    }
+
+    .note-controls {
+        opacity: 1;
+        gap: 6px;
+    }
+
+    .color-btn,
+    .delete-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        touch-action: manipulation;
+    }
+
+    .note-title {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    .note-content {
+        font-size: 12px;
+        padding: 6px;
+        line-height: 1.5;
+    }
+
+    .color-picker {
+        grid-template-columns: repeat(4, 1fr);
+        top: 45px;
+        right: 5px;
+        padding: 10px;
+    }
+
+    .color-option {
+        width: 28px;
+        height: 28px;
+    }
+
+    .resize-handle {
+        width: 24px;
+        height: 24px;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .sticky-note {
+        min-width: 120px;
+        min-height: 90px;
+        max-width: calc(100vw - 20px);
+        padding: 6px;
+    }
+
+    .note-controls {
+        gap: 4px;
+    }
+
+    .color-btn,
+    .delete-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+
+    .note-title {
+        font-size: 13px;
+        padding: 5px;
+    }
+
+    .note-content {
+        font-size: 11px;
+        padding: 5px;
+    }
+
+    .color-picker {
+        grid-template-columns: repeat(3, 1fr);
+        top: 40px;
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .color-option {
+        width: 24px;
+        height: 24px;
+    }
+
+    .resize-handle {
+        width: 20px;
+        height: 20px;
+    }
+}

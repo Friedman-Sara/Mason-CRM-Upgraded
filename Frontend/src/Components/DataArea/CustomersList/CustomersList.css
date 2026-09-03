@@ -52,7 +52,8 @@
   transform: translateY(-1px);
 }
 
-.CustomersList .head-list > button {
+.CustomersList .head-list > button,
+.CustomersList .head-list > div button {
   padding: 0.75rem 1.5rem;
   background-color: var(--success, #10b981);
   color: white;
@@ -63,7 +64,8 @@
   transition: all 0.2s ease;
 }
 
-.CustomersList .head-list > button:hover {
+.CustomersList .head-list > button:hover,
+.CustomersList .head-list > div button:hover {
   background-color: var(--success-dark, #059669);
   transform: translateY(-1px);
 }
@@ -81,6 +83,16 @@
   color: var(--primary-main, #2563eb);
 }
 
+.CustomersList .empty-state {
+  grid-column: 1 / -1;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--gray-500, #64748b);
+  background: var(--surface, white);
+  border: 1px solid var(--gray-200, #e2e8f0);
+  border-radius: var(--radius-md);
+}
+
 /* Grid Layout */
 .CustomersList .customers-container {
   display: grid;
@@ -91,7 +103,7 @@
 
 /* Customer Cards */
 .CustomersList .customer-card {
-  background: white;
+  background: var(--surface, white);
   border: 1px solid var(--gray-200, #e2e8f0);
   border-radius: 0.75rem;
   padding: 1.5rem;
@@ -106,6 +118,15 @@
   transform: translateY(-4px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
   border-color: var(--primary-main, #2563eb);
+}
+
+.CustomersList .customer-card.clickable {
+  cursor: pointer;
+}
+
+.CustomersList .customer-card.clickable:focus-visible {
+  outline: 3px solid var(--primary-100);
+  border-color: var(--primary-main);
 }
 
 .CustomersList .customer-card h3 {
@@ -177,6 +198,12 @@
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--gray-200, #e2e8f0);
+}
+
+.CustomersList .card-hint {
+  color: var(--gray-500);
+  font-size: 0.813rem;
+  align-self: center;
 }
 
 .CustomersList .wrap-icons {
@@ -256,7 +283,7 @@
 }
 
 .CustomersList .confirmation form {
-  background: white;
+  background: var(--surface, white);
   padding: 2rem;
   border-radius: 0.75rem;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
@@ -309,7 +336,7 @@
 /* Responsive */
 @media (max-width: 768px) {
   .CustomersList {
-    padding: 1rem;
+    padding: 0.25rem 0 1rem;
   }
   
   .CustomersList .customers-container {
@@ -320,9 +347,59 @@
   .CustomersList .head-list {
     flex-direction: column;
     align-items: stretch;
+    margin-bottom: 1rem;
   }
   
   .CustomersList .search-form {
     max-width: 100%;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .CustomersList .search-form button,
+  .CustomersList .head-list button,
+  .CustomersList .more-button button,
+  .CustomersList .load-more {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .CustomersList .customer-card {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .CustomersList .customer-card h3 {
+    padding-left: 6.5rem;
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .CustomersList .customer-card p {
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  .CustomersList .action-buttons {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .CustomersList .wrap-icons {
+    justify-content: space-between;
+  }
+
+  .CustomersList .button-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .CustomersList .confirmation form {
+    padding: 1.25rem;
+  }
+
+  .CustomersList .confirmation .wrap-icons {
+    flex-direction: column;
   }
 }

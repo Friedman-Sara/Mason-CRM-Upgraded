@@ -1,0 +1,124 @@
+/* ============================================
+   Add/Edit Customer Form - Professional
+   ============================================ */
+.AddCustomer {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--surface, white);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--gray-200, #e6e1d5);
+}
+
+.AddCustomer h2 {
+  font-family: var(--font-display);
+  text-align: center;
+  color: var(--gray-900, #1e1b16);
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* Form Groups */
+.AddCustomer .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.AddCustomer .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--gray-700, #4a443a);
+  font-size: 0.938rem;
+}
+
+.AddCustomer .form-group input[type="text"],
+.AddCustomer .form-group input[type="tel"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gray-300, #d3ccbb);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.AddCustomer .form-group input:hover {
+  border-color: var(--gray-400, #afa692);
+}
+
+.AddCustomer .form-group input:focus {
+  outline: none;
+  border-color: var(--brand-700, #135a49);
+  box-shadow: 0 0 0 3px var(--brand-100, #e3f0ea);
+}
+
+/* Checkbox Group */
+.AddCustomer .form-group input[type="checkbox"] {
+  width: auto;
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.AddCustomer .form-group label[for="status"] {
+  display: inline-block;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Buttons */
+.AddCustomer .form-group button {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.AddCustomer .form-group button[type="button"] {
+  background-color: var(--brand-700, #135a49);
+  color: white;
+  border: none;
+}
+
+.AddCustomer .form-group button[type="button"]:hover {
+  background-color: var(--brand-900, #0a332c);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(19, 90, 73, 0.2);
+}
+
+.AddCustomer .form-group button[type="button"]:last-child {
+  background-color: var(--gray-100, #f2efe8);
+  color: var(--gray-700, #4a443a);
+  border: 1px solid var(--gray-300, #d3ccbb);
+  margin-top: 0.75rem;
+}
+
+.AddCustomer .form-group button[type="button"]:last-child:hover {
+  background-color: var(--gray-200, #e6e1d5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .AddCustomer {
+    margin: 0.25rem 0 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+  
+  .AddCustomer h2 {
+    font-size: 1.375rem;
+    margin-bottom: 1.25rem;
+    text-align: right;
+  }
+
+  .AddCustomer .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .AddCustomer .form-group button {
+    min-height: 44px;
+  }
+}

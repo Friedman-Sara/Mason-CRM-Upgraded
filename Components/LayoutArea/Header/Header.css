@@ -1,0 +1,182 @@
+/* ============================================
+   Header Component - Professional SaaS Design
+   ============================================ */
+.Header {
+  background-color: var(--surface, white);
+  border-bottom: 1px solid var(--gray-200, #e2e8f0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0;
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.Header .header-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Header Sections */
+.Header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.Header .header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.Header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+/* Menu Toggle Button */
+.Header .menu-toggle {
+  display: none;
+}
+
+/* Search Bar */
+.Header .search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--gray-50, #f8fafc);
+  border: 1px solid var(--gray-200, #e2e8f0);
+  border-radius: var(--radius-full);
+  padding: 0.625rem 1.25rem;
+  width: 100%;
+  max-width: 500px;
+  transition: all var(--transition-base);
+  margin: 0;
+}
+
+.Header .search-bar:focus-within {
+  background-color: white;
+  border-color: var(--primary-main, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.Header .search-input {
+  flex: 1;
+  font-size: 0.938rem;
+  direction: rtl;
+}
+
+.Header .search-input input::placeholder {
+  color: var(--gray-400, #94a3b8);
+}
+
+/* Header Actions */
+.Header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--gray-200, #e2e8f0);
+}
+
+/* Auth Menu Styling */
+.Header .AuthMenu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  direction: rtl;
+}
+
+.Header .AuthMenu p,
+.Header .AuthMenu span {
+  font-size: 0.938rem;
+  margin: 0;
+  color: var(--gray-700, #334155);
+  font-weight: 500;
+}
+
+.Header .AuthMenu a {
+  text-decoration: none;
+  color: var(--primary-main, #2563eb);
+  font-weight: 500;
+  transition: color var(--transition-base);
+}
+
+.Header .AuthMenu a:hover {
+  color: var(--primary-dark, #1e40af);
+}
+
+.Header .AuthMenu button {
+  background-color: transparent;
+  color: var(--gray-700, #334155);
+  border: 1px solid var(--gray-300, #cbd5e1);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.Header .AuthMenu button:hover {
+  background-color: var(--gray-50, #f8fafc);
+  border-color: var(--gray-400, #94a3b8);
+  transform: none;
+  box-shadow: none;
+}
+
+.Header .AuthMenu button svg {
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .Header .header-center {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .Header {
+    height: 60px;
+    padding: 0;
+  }
+
+  .Header .header-container {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .Header .menu-toggle {
+    display: flex;
+  }
+
+  .Header .header-actions {
+    padding-left: 0.5rem;
+    border-left: none;
+    gap: 0.125rem;
+  }
+
+  .Header .AuthMenu p,
+  .Header .AuthMenu span {
+    display: none;
+  }
+
+  .Header .AuthMenu a:not(:has(button)) {
+    display: none;
+  }
+}

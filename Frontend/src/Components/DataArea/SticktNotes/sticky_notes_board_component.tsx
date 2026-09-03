@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { StickyNote as StickyNoteModel } from '../../../Models/sticky_notes_models';
 import stickyNotesService from '../../../Services/sticky_notes_service';
 import { notify } from '../../../Utils/Notify';
@@ -7,9 +7,10 @@ import './StickyNotesBoard.css';
 const StickyNotesBoard: React.FC = () => {
     const [notes, setNotes] = useState<StickyNoteModel[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
+    const visibleNotes = notes.filter(note => !note.is_deleted);
 
     // טעינת פתקים
-    const loadNotes = async () => {
+    const loadNotes = useCallback(async () => {
         setLoading(true);
         try {
             const loadedNotes = await stickyNotesService.getAllStickyNotes();
@@ -19,12 +20,18 @@ const StickyNotesBoard: React.FC = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
     // טעינה ראשונית
     useEffect(() => {
         loadNotes();
-    }, []);
+    }, [loadNotes]);
+
+    useEffect(() => {
+        window.dispatchEvent(new CustomEvent("stickyNotesChanged", {
+            detail: { count: visibleNotes.length }
+        }));
+    }, [visibleNotes.length]);
 
     // הוספת פתק חדש
     const handleAddNote = async () => {
@@ -56,15 +63,15 @@ const StickyNotesBoard: React.FC = () => {
 
     // מחיקת כל הפתקים (עם אישור)
     const handleClearAll = async () => {
-        if (notes.length === 0) {
+        if (visibleNotes.length === 0) {
             notify.info('אין פתקים למחיקה');
             return;
         }
 
-        if (window.confirm(`האם אתה בטוח שברצונך למחוק את כל ${notes.length} הפתקים?`)) {
+        if (window.confirm(`האם אתה בטוח שברצונך למחוק את כל ${visibleNotes.length} הפתקים?`)) {
             try {
                 // מחיקת כל הפתקים אחד אחד
-                await Promise.all(notes.map(note => 
+                await Promise.all(visibleNotes.map(note => 
                     stickyNotesService.deleteStickyNote(note.id)
                 ));
                 
@@ -84,7 +91,7 @@ const StickyNotesBoard: React.FC = () => {
             <div className="board-toolbar">
                 <div className="toolbar-left">
                     <h2>תזכורות</h2>
-                    <span className="notes-count">({notes.length} פתקים)</span>
+                    <span className="notes-count">({visibleNotes.length} פתקים)</span>
                 </div>
                 
                 <div className="toolbar-right">
@@ -104,7 +111,7 @@ const StickyNotesBoard: React.FC = () => {
                         🔄 רענן
                     </button>
                     
-                    {notes.length > 0 && (
+                    {visibleNotes.length > 0 && (
                         <button 
                             className="btn btn-danger"
                             onClick={handleClearAll}
@@ -123,7 +130,7 @@ const StickyNotesBoard: React.FC = () => {
                         <div className="loading-spinner"></div>
                         <p>טוען פתקים...</p>
                     </div>
-                ) : notes.length === 0 ? (
+                ) : visibleNotes.length === 0 ? (
                     <div className="empty-board">
                         <div className="empty-state">
                             <div className="empty-icon">📝</div>
@@ -133,7 +140,7 @@ const StickyNotesBoard: React.FC = () => {
                     </div>
                 ) : (
                     <div className="notes-container">
-                        {notes.map(note => (
+                        {visibleNotes.map(note => (
                             <StickyNote
                                 key={note.id}
                                 note={note}
@@ -146,7 +153,7 @@ const StickyNotesBoard: React.FC = () => {
             </div>
 
             {/* הוראות שימוש */}
-            {notes.length > 0 && (
+            {visibleNotes.length > 0 && (
                 <div className="usage-instructions">
                     <p>💡 טיפים: גרור פתקים להזזה • שנה גודל עם הידית בפינה • עריכה אוטומטית בזמן הקלדה</p>
                 </div>

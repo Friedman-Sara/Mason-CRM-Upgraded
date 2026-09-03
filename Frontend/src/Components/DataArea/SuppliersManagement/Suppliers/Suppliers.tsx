@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Supplier, SuppliersResponse, SupplierPayload } from '../../../../Models/SuppliersModel';
 import './Suppliers.css';
 import suppliersService from '../../../../Services/SuppliersService';
@@ -26,7 +26,7 @@ const Suppliers: React.FC = () => {
     });
 
     // טעינת ספקים
-    const loadSuppliers = async (page: number = 1, search: string = '') => {
+    const loadSuppliers = useCallback(async (page: number = 1, search: string = '') => {
         setLoading(true);
         try {
             const offset = (page - 1) * pageSize;
@@ -43,12 +43,12 @@ const Suppliers: React.FC = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [pageSize]);
 
     // טעינה ראשונית
     useEffect(() => {
         loadSuppliers(currentPage, searchTerm);
-    }, [currentPage, searchTerm]);
+    }, [currentPage, searchTerm, loadSuppliers]);
 
     // חיפוש
     const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {

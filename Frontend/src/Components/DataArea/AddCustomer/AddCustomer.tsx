@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import React, { useCallback, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import customersService from "../../../Services/CustomersService";
 import { toast } from "react-toastify";
 import { authStore } from "../../../Redux/AuthState";
@@ -13,55 +12,45 @@ export function AddCustomer(): JSX.Element {
     const [name, setName] = useState("");
     const [adress, setAdress] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
-    const [customerStatus, setCustomerStatus] = useState(1); // default status to 1 (active)
+    const [customerStatus, setCustomerStatus] = useState(1);
     const navigate = useNavigate();
 
-    useEffect(() => {
-        if (customerId) {
-            getCustomerData();
-        }
-    }, [customerId]);
-
-    // Track customerStatus changes
-    useEffect(() => {
-        console.log('customerStatus updated:', customerStatus); // This will log when customerStatus changes
-    }, [customerStatus]);
-
-    const getCustomerData = async () => {
+    const getCustomerData = useCallback(async () => {
         try {
             const customerData = await customersService.getCustomerById(+customerId!);
             setName(customerData.customer.name);
             setAdress(customerData.customer.adress);
             setPhoneNumber(customerData.customer.phoneNumber);
-            setCustomerStatus(customerData.customer.customerStatus || 1); // If status is missing, default to 1 (active)
-            // Log the fetched customer status here
-            console.log('Fetched customer status:', customerData.customer.customerStatus);
+            setCustomerStatus(customerData.customer.customerStatus || 1);
         } catch (err: any) {
-            toast.error("שגיאה: " + err.message);
+            toast.error("יוסי, לא הצלחנו לטעון את פרטי הלקוח לעריכה");
         }
-    };
+    }, [customerId]);
 
-    const changeCustomerStatus = () => {
-        setCustomerStatus((prevStatus) => {
-            const newStatus = prevStatus === 1 ? 2 : 1; // Toggle status between 1 and 2
-            console.log('Toggling status to:', newStatus);  // Debug the new status
-            return newStatus;
-        });
-    };
+    useEffect(() => {
+        if (customerId) {
+            getCustomerData();
+        }
+    }, [customerId, getCustomerData]);
 
     const addCustomer = async () => {
         const userId = authStore.getState().user?.userId;
-        
+
         if (!userId) {
             toast.error("אין לך הרשאות לפעולה זו");
             return;
         }
 
+        if (!name.trim() || !adress.trim() || !phoneNumber.trim()) {
+            toast.error("יוסי, צריך למלא שם, כתובת ונייד");
+            return;
+        }
+
         const customerData = {
             customerId,
-            name,
-            adress,
-            phoneNumber,
+            name: name.trim(),
+            adress: adress.trim(),
+            phoneNumber: phoneNumber.trim(),
             customerStatus,
         };
 
@@ -75,16 +64,16 @@ export function AddCustomer(): JSX.Element {
             }
             navigate(appConfig.routes.customers);
         } catch (error: any) {
-            toast.error("שגיאה: " + error.message);
+            toast.error(error.message || "יוסי, לא הצלחנו לשמור את הלקוח");
         }
     };
 
     return (
         <div className="AddCustomer">
-            <h2>{isEditMode ? 'עריכת לקוח' : 'הוספת לקוח חדש'}</h2>
+            <h2>{isEditMode ? "עריכת לקוח" : "לקוח חדש"}</h2>
             <form onSubmit={(e) => e.preventDefault()}>
                 <div className="form-group">
-                    <label>שם:</label>
+                    <label>שם</label>
                     <input
                         type="text"
                         value={name}
@@ -93,7 +82,7 @@ export function AddCustomer(): JSX.Element {
                     />
                 </div>
                 <div className="form-group">
-                    <label>כתובת:</label>
+                    <label>כתובת</label>
                     <input
                         type="text"
                         value={adress}
@@ -102,7 +91,7 @@ export function AddCustomer(): JSX.Element {
                     />
                 </div>
                 <div className="form-group">
-                    <label>נייד:</label>
+                    <label>נייד</label>
                     <input
                         type="text"
                         value={phoneNumber}
@@ -111,12 +100,12 @@ export function AddCustomer(): JSX.Element {
                     />
                 </div>
                 <div className="form-group">
-                    <label htmlFor="status">פעיל</label>
+                    <label htmlFor="status">לקוח פעיל</label>
                     <input
                         id="status"
                         type="checkbox"
                         checked={customerStatus === 1}
-                        onChange={changeCustomerStatus}
+                        onChange={() => setCustomerStatus(prevStatus => prevStatus === 1 ? 2 : 1)}
                     />
                 </div>
                 <input type="hidden" name="id" value={customerId ? +customerId : undefined} />
@@ -124,10 +113,10 @@ export function AddCustomer(): JSX.Element {
                     <button type="button" onClick={addCustomer}>שמירה</button>
                 </div>
                 <div className="form-group">
-                    <button 
-                        type="button" 
+                    <button
+                        type="button"
                         onClick={() => navigate(appConfig.routes.customers)}
-                        style={{ backgroundColor: '#6c757d' }}
+                        style={{ backgroundColor: "#6c757d" }}
                     >
                         ביטול
                     </button>

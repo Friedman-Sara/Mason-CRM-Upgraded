@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { StickyNote as StickyNoteModel, STICKY_NOTE_COLORS } from '../../../Models/sticky_notes_models';
 import stickyNotesService from '../../../Services/sticky_notes_service';
 import './StickyNote.css';
@@ -51,16 +51,16 @@ const StickyNote: React.FC<StickyNoteProps> = ({ note, onUpdate, onDelete }) => 
     };
 
     // גרירה
-    const handleMouseMove = (e: MouseEvent) => {
+    const handleMouseMove = useCallback((e: MouseEvent) => {
         if (isDragging) {
             const newX = Math.max(0, e.clientX - dragStart.x);
             const newY = Math.max(0, e.clientY - dragStart.y);
             setInitialPosition({ x: newX, y: newY });
         }
-    };
+    }, [dragStart.x, dragStart.y, isDragging]);
 
     // סיום גרירה
-    const handleMouseUp = async () => {
+    const handleMouseUp = useCallback(async () => {
         if (isDragging) {
             setIsDragging(false);
             
@@ -75,7 +75,7 @@ const StickyNote: React.FC<StickyNoteProps> = ({ note, onUpdate, onDelete }) => 
                 notify.error('שגיאה בשמירת מיקום הפתק');
             }
         }
-    };
+    }, [initialPosition.x, initialPosition.y, isDragging, note.id, onUpdate]);
 
     // הוספת מאזינים לגרירה
     useEffect(() => {
@@ -88,7 +88,7 @@ const StickyNote: React.FC<StickyNoteProps> = ({ note, onUpdate, onDelete }) => 
             document.removeEventListener('mousemove', handleMouseMove);
             document.removeEventListener('mouseup', handleMouseUp);
         };
-    }, [isDragging, dragStart, initialPosition]);
+    }, [isDragging, handleMouseMove, handleMouseUp]);
 
     // שינוי צבע
     const handleColorChange = async (color: string) => {
@@ -121,7 +121,7 @@ const StickyNote: React.FC<StickyNoteProps> = ({ note, onUpdate, onDelete }) => 
     };
 
     // שינוי גודל
-    const handleResize = (e: MouseEvent) => {
+    const handleResize = useCallback((e: MouseEvent) => {
         if (isResizing && noteRef.current) {
             const rect = noteRef.current.getBoundingClientRect();
             const newWidth = Math.max(150, e.clientX - rect.left);
@@ -129,10 +129,10 @@ const StickyNote: React.FC<StickyNoteProps> = ({ note, onUpdate, onDelete }) => 
             
             setDimensions({ width: newWidth, height: newHeight });
         }
-    };
+    }, [isResizing]);
 
     // סיום שינוי גודל
-    const handleResizeEnd = async () => {
+    const handleResizeEnd = useCallback(async () => {
         if (isResizing) {
             setIsResizing(false);
             
@@ -146,7 +146,7 @@ const StickyNote: React.FC<StickyNoteProps> = ({ note, onUpdate, onDelete }) => 
                 notify.error('שגיאה בשמירת גודל הפתק');
             }
         }
-    };
+    }, [dimensions.height, dimensions.width, isResizing, note.id, onUpdate]);
 
     // מאזינים לשינוי גודל
     useEffect(() => {
@@ -159,7 +159,7 @@ const StickyNote: React.FC<StickyNoteProps> = ({ note, onUpdate, onDelete }) => 
             document.removeEventListener('mousemove', handleResize);
             document.removeEventListener('mouseup', handleResizeEnd);
         };
-    }, [isResizing, dimensions]);
+    }, [isResizing, handleResize, handleResizeEnd]);
 
     return (
         <div

@@ -1,41 +1,42 @@
 class Config {
 
-    public port = 3002
-    public baseUrl = "http://localhost:3002/api"
+    public port = +(process.env.REACT_APP_API_PORT || 3002)
+    public baseUrl = process.env.REACT_APP_API_URL || `http://localhost:${this.port}/api`
+    public uploadsUrl = process.env.REACT_APP_UPLOADS_URL || `http://localhost:${this.port}/uploads`
 
     // Customer APIs
-    public getAllCustomresUrl = "http://localhost:3002/api/customers/:userId"
-    public getOneCustomerUrl = "http://localhost:3002/api/customer/:customerId"
-    public addCustomerUrl = "http://localhost:3002/api/customer/:userId"
-    public updateCustomerUrl = "http://localhost:3002/api/customer/:customerId"
-    public deleteCustomerUrl = "http://localhost:3002/api/customer/:customerId"
+    public getAllCustomresUrl = `${this.baseUrl}/customers/:userId`
+    public getOneCustomerUrl = `${this.baseUrl}/customer/:customerId`
+    public addCustomerUrl = `${this.baseUrl}/customer/:userId`
+    public updateCustomerUrl = `${this.baseUrl}/customer/:customerId`
+    public deleteCustomerUrl = `${this.baseUrl}/customer/:customerId`
 
     // Payment APIs
-    public getPaymentsByCustomerId = "http://localhost:3002/api/customer/:customerId/payments"
-    public addPaymentToCustomer = "http://localhost:3002/api/customer/:customerId/payment"
+    public getPaymentsByCustomerId = `${this.baseUrl}/customer/:customerId/payments`
+    public addPaymentToCustomer = `${this.baseUrl}/customer/:customerId/payment`
 
     // Expense APIs
-    public addExpenseToCustomer = "http://localhost:3002/api/customer/:customerId/expense"
+    public addExpenseToCustomer = `${this.baseUrl}/customer/:customerId/expense`
 
     // Balance & Reports APIs
-    public fetchBalancePerMonth = "http://localhost:3002/api/customer/:userId/month-balance"
-    public fetchBalancePerYear = "http://localhost:3002/api/customer/:userId/year-balance"
+    public fetchBalancePerMonth = `${this.baseUrl}/customer/:userId/month-balance`
+    public fetchBalancePerYear = `${this.baseUrl}/customer/:userId/year-balance`
 
     // Document APIs
-    public addDocumentToCustomer = "http://localhost:3002/api/customer/:customerId/upload"
-    public getDocumentsByCustomerId = "http://localhost:3002/api/customer/:customerId/documents"
-    public deleteDocumentUrl = "http://localhost:3002/api/customer/:customerId/document/:documentId"
+    public addDocumentToCustomer = `${this.baseUrl}/customer/:customerId/upload`
+    public getDocumentsByCustomerId = `${this.baseUrl}/customer/:customerId/documents`
+    public deleteDocumentUrl = `${this.baseUrl}/customer/:customerId/document/:documentId`
 
     // Customer Follow APIs
-    public addFollowedCust = "http://localhost:3002/api/addFollowedCust"
-    public removeFollowedCust = "http://localhost:3002/api/removeFollowedCust"
-    public getCustInFollow = "http://localhost:3002/api/getCustInFollow"
+    public addFollowedCust = `${this.baseUrl}/addFollowedCust`
+    public removeFollowedCust = `${this.baseUrl}/removeFollowedCust`
+    public getCustInFollow = `${this.baseUrl}/getCustInFollow`
 
     // Authentication APIs
-    public registerUrl = "http://localhost:3002/api/auth/register"
-    public loginUrl = "http://localhost:3002/api/auth/login"
-    public logoutUrl = "http://localhost:3002/api/auth/logout"
-    public refreshTokenUrl = "http://localhost:3002/api/auth/refresh-token"
+    public registerUrl = `${this.baseUrl}/auth/register`
+    public loginUrl = `${this.baseUrl}/auth/login`
+    public logoutUrl = `${this.baseUrl}/auth/logout`
+    public refreshTokenUrl = `${this.baseUrl}/auth/refresh-token`
 
     // Supplier Management APIs
     public supplierDebtsUrl = `${this.baseUrl}/supplier-debts`

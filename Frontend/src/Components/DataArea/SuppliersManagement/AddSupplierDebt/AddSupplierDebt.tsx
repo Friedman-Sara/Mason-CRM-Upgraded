@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Supplier, SupplierDebt, SupplierDebtPayload } from '../../../../Models/SuppliersModel';
+import { Supplier, SupplierDebtPayload } from '../../../../Models/SuppliersModel';
 import supplierDebtsService from '../../../../Services/suppliersDebtsService';
 import { notify } from '../../../../Utils/Notify';
 import './AddSupplierDebt.css';

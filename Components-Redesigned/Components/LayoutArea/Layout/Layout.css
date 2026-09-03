@@ -1,0 +1,91 @@
+/* ============================================
+   Layout — App Shell
+   ============================================ */
+.Layout {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--app-bg, #faf8f4);
+}
+
+/* Main Content Area */
+.Layout main {
+	flex: 1;
+	padding-top: 70px;
+	transition: margin-right var(--transition-base);
+	min-height: calc(100vh - 70px);
+}
+
+.Layout main.with-sidebar {
+	margin-right: 260px;
+}
+
+.Layout main .main-content {
+	padding: 2rem;
+	max-width: 1400px;
+	margin: 0 auto;
+	animation: pageEnter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageEnter {
+	from { opacity: 0; transform: translateY(8px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+.Layout footer {
+	margin-top: auto;
+	position: relative;
+	transition: margin-right var(--transition-base);
+	background-color: var(--surface, white);
+	border-top: 1px solid var(--gray-200, #e6e1d5);
+}
+
+.Layout footer.with-sidebar {
+	margin-right: 260px;
+}
+
+/* Legacy Container Support */
+.container {
+	max-width: 100%;
+	width: 100%;
+	margin: 0 auto;
+	padding: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+	.Layout main.with-sidebar {
+		margin-right: 0;
+	}
+
+	.Layout footer.with-sidebar {
+		margin-right: 0;
+	}
+}
+
+@media (max-width: 768px) {
+	.Layout main {
+		padding-top: 60px;
+		min-height: calc(100vh - 60px);
+	}
+
+	.Layout main .main-content {
+		padding: 1rem;
+	}
+
+	/* Room for the fixed bottom tab bar (see Sidebar.css) */
+	.Layout main.with-sidebar {
+		padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+	}
+
+	.Layout footer.with-sidebar {
+		margin-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+@media (max-width: 480px) {
+	.Layout main .main-content {
+		padding: 0.75rem;
+	}
+}

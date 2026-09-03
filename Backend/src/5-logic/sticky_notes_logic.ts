@@ -7,7 +7,7 @@ import StickyNoteModel from "../4-models/sticky_note_model";
 async function getAllStickyNotes(userId: number): Promise<StickyNoteModel[]> {
     // ✨ תיקון אבטחה: סינון לפי userId
     const sql = `SELECT * FROM sticky_notes 
-                 WHERE userId = ? AND is_deleted = 0 
+                 WHERE userId = ?
                  ORDER BY updated_at DESC`;
     
     const notes = await dal.execute(sql, [userId]);
@@ -18,7 +18,7 @@ async function getAllStickyNotes(userId: number): Promise<StickyNoteModel[]> {
 async function getOneStickyNote(id: number, userId: number): Promise<StickyNoteModel> {
     // ✨ תיקון אבטחה: וידוא שהפתק שייך למשתמש
     const sql = `SELECT * FROM sticky_notes 
-                 WHERE id = ? AND userId = ? AND is_deleted = 0`;
+                 WHERE id = ? AND userId = ?`;
     
     const notes = await dal.execute(sql, [id, userId]);
     
@@ -35,8 +35,8 @@ async function addStickyNote(note: StickyNoteModel, userId: number): Promise<Sti
     if (error) throw new Error(error);
 
     // ✨ הוספת userId לפתק
-    const sql = `INSERT INTO sticky_notes(title, content, color, position_x, position_y, width, height, userId, created_at, updated_at, is_deleted)
-                 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    const sql = `INSERT INTO sticky_notes(title, content, color, position_x, position_y, width, height, userId, created_at, updated_at)
+                 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
     
     const result: OkPacket = await dal.execute(sql, [
         note.title,
@@ -48,8 +48,7 @@ async function addStickyNote(note: StickyNoteModel, userId: number): Promise<Sti
         note.height,
         userId,
         note.created_at,
-        note.updated_at,
-        note.is_deleted
+        note.updated_at
     ]);
 
     // שמירת ה-ID שנוצר
@@ -80,7 +79,7 @@ async function updateStickyNote(note: StickyNoteModel, userId: number): Promise<
                      width = ?,
                      height = ?,
                      updated_at = NOW()
-                 WHERE id = ? AND userId = ? AND is_deleted = 0`;
+                 WHERE id = ? AND userId = ?`;
     
     const params = [
         note.title,
@@ -116,7 +115,7 @@ async function updateStickyNoteContent(id: number, title: string, content: strin
                  SET title = ?, 
                      content = ?, 
                      updated_at = NOW()
-                 WHERE id = ? AND userId = ? AND is_deleted = 0`;
+                 WHERE id = ? AND userId = ?`;
     
     const result: OkPacket = await dal.execute(sql, [title, content, id, userId]);
     
@@ -133,7 +132,7 @@ async function updateStickyNotePosition(id: number, x: number, y: number, userId
                  SET position_x = ?, 
                      position_y = ?, 
                      updated_at = NOW()
-                 WHERE id = ? AND userId = ? AND is_deleted = 0`;
+                 WHERE id = ? AND userId = ?`;
     
     const result: OkPacket = await dal.execute(sql, [x, y, id, userId]);
     
@@ -150,7 +149,7 @@ async function updateStickyNoteSize(id: number, width: number, height: number, u
                  SET width = ?, 
                      height = ?, 
                      updated_at = NOW()
-                 WHERE id = ? AND userId = ? AND is_deleted = 0`;
+                 WHERE id = ? AND userId = ?`;
     
     const result: OkPacket = await dal.execute(sql, [width, height, id, userId]);
     
@@ -166,7 +165,7 @@ async function updateStickyNoteColor(id: number, color: string, userId: number):
     const sql = `UPDATE sticky_notes 
                  SET color = ?, 
                      updated_at = NOW()
-                 WHERE id = ? AND userId = ? AND is_deleted = 0`;
+                 WHERE id = ? AND userId = ?`;
     
     const result: OkPacket = await dal.execute(sql, [color, id, userId]);
     
@@ -180,9 +179,8 @@ async function updateStickyNoteColor(id: number, color: string, userId: number):
 // מחיקת פתק (מחיקה לוגית)
 async function deleteStickyNote(id: number, userId: number): Promise<boolean> {
     // ✨ מחיקה רק אם שייך למשתמש
-    const sql = `UPDATE sticky_notes 
-                 SET is_deleted = 1, updated_at = NOW()
-                 WHERE id = ? AND userId = ? AND is_deleted = 0`;
+    const sql = `DELETE FROM sticky_notes 
+                 WHERE id = ? AND userId = ?`;
     
     const result: OkPacket = await dal.execute(sql, [id, userId]);
     return result.affectedRows > 0;
@@ -191,19 +189,14 @@ async function deleteStickyNote(id: number, userId: number): Promise<boolean> {
 // ניקוי פתקים נמחקים ישנים (אחרי 30 יום)
 async function cleanupDeletedNotes(userId: number): Promise<number> {
     // ✨ ניקוי רק פתקים של המשתמש
-    const sql = `DELETE FROM sticky_notes 
-                 WHERE userId = ? AND is_deleted = 1 
-                 AND updated_at < DATE_SUB(NOW(), INTERVAL 30 DAY)`;
-    
-    const result: OkPacket = await dal.execute(sql, [userId]);
-    return result.affectedRows;
+    return 0;
 }
 
 // יצירת פתק חדש במיקום פנוי
 async function createNoteAtFreePosition(userId: number): Promise<StickyNoteModel> {
     // ✨ חיפוש מיקום פנוי רק בפתקים של המשתמש
     const existingPositions = await dal.execute(
-        `SELECT position_x, position_y FROM sticky_notes WHERE userId = ? AND is_deleted = 0`,
+        `SELECT position_x, position_y FROM sticky_notes WHERE userId = ?`,
         [userId]
     );
     

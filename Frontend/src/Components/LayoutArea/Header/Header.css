@@ -2,7 +2,7 @@
    Header Component - Professional SaaS Design
    ============================================ */
 .Header {
-  background-color: white;
+  background-color: var(--surface, white);
   border-bottom: 1px solid var(--gray-200, #e2e8f0);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   position: sticky;
@@ -64,6 +64,7 @@
   width: 100%;
   max-width: 500px;
   transition: all var(--transition-base);
+  margin: 0;
 }
 
 .Header .search-bar:focus-within {
@@ -167,6 +168,7 @@
   .Header .header-actions {
     padding-left: 0.5rem;
     border-left: none;
+    gap: 0.125rem;
   }
 
   .Header .AuthMenu p,

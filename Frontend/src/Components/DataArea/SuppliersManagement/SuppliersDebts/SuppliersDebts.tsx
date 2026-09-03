@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { SupplierDebt, SupplierDebtsResponse } from '../../../../Models/SuppliersModel';
 import supplierDebtsService from '../../../../Services/suppliersDebtsService';
 import AddSupplierDebt from '../AddSupplierDebt/AddSupplierDebt';
@@ -16,7 +16,7 @@ const SuppliersDebts: React.FC = () => {
     const [showAddForm, setShowAddForm] = useState<boolean>(false);
 
     // טעינת חובות ספקים
-    const loadSupplierDebts = async (page: number = 1, search: string = '') => {
+    const loadSupplierDebts = useCallback(async (page: number = 1, search: string = '') => {
         setLoading(true);
         try {
             const offset = (page - 1) * pageSize;
@@ -34,12 +34,12 @@ const SuppliersDebts: React.FC = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [pageSize]);
 
     // טעינה ראשונית
     useEffect(() => {
         loadSupplierDebts(currentPage, searchTerm);
-    }, [currentPage, searchTerm]);
+    }, [currentPage, searchTerm, loadSupplierDebts]);
 
     // חיפוש
     const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {

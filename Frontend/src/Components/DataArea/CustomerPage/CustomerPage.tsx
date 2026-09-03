@@ -1,6 +1,7 @@
 import "./CustomerPage.css";
 import { useParams } from "react-router-dom";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Tooltip } from "@mui/material";
 import customersService from "../../../Services/CustomersService";
 import { toast } from "react-toastify";
 import { CustomerData } from "../../../Models/CustomerDataModel";
@@ -15,24 +16,27 @@ export function CustomerPage(): JSX.Element {
     const [expenseCategory, setExpenseCategory] = useState<string>("");
     const [deletingDocumentId, setDeletingDocumentId] = useState<number | null>(null);
 
-    useEffect(() => {
-        getCustomerData();
-    }, [customerId]);
+    const currencyFormatter = useMemo(() => new Intl.NumberFormat("he-IL", {
+        style: "currency",
+        currency: "ILS",
+        maximumFractionDigits: 0
+    }), []);
 
-    const getCustomerData = async () => {
+    const getCustomerData = useCallback(async () => {
         try {
-            console.log("Customer ID:", customerId);
             const data = await customersService.getCustomerById(+customerId!);
-            console.log("Received customer data:", data);
             setCustomerData(data);
         } catch (err: any) {
-            toast.error("Failed to load customer data: " + err.message);
+            toast.error("יוסי, לא הצלחנו לטעון את תיק הלקוח");
         }
-    };
+    }, [customerId]);
+
+    useEffect(() => {
+        getCustomerData();
+    }, [getCustomerData]);
 
     const formatDate = (dateString: string): string => {
-        const date = new Date(dateString);
-        return date.toLocaleDateString("he-IL", {
+        return new Date(dateString).toLocaleDateString("he-IL", {
             day: "2-digit",
             month: "2-digit",
             year: "numeric",
@@ -41,201 +45,230 @@ export function CustomerPage(): JSX.Element {
 
     const addPayment = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (!paymentAmount || paymentAmount <= 0) {
+            toast.error("יוסי, צריך להזין סכום הכנסה חיובי");
+            return;
+        }
+
         try {
-            const paymentData = {
+            await customersService.addPaymentToCustomer(+customerId!, {
                 amount: paymentAmount,
                 paymentDate: new Date().toISOString().split("T")[0],
                 isPaid: true,
-            };
-            await customersService.addPaymentToCustomer(+customerId!, paymentData);
+            });
             toast.success("הכנסה נוספה בהצלחה");
             setPaymentAmount(undefined);
             getCustomerData();
         } catch (err: any) {
-            toast.error("Failed to add payment: " + err.message);
+            toast.error("לא הצלחנו להוסיף הכנסה");
         }
     };
 
     const addExpense = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (!expenseAmount || expenseAmount <= 0) {
+            toast.error("יוסי, צריך להזין סכום הוצאה חיובי");
+            return;
+        }
+        if (!expenseCategory.trim()) {
+            toast.error("יוסי, צריך לציין קטגוריית הוצאה");
+            return;
+        }
+
         try {
-            // תיקון: הוספת expenseTypeId ווידוא שכל השדות נשלחים
-            const expenseData = {
-                expenseTypeId: 1, // ערך ברירת מחדל - ניתן להוסיף dropdown לבחירה
-                chomarimCategory: expenseCategory.trim(), // ווידוא שאין רווחים מיותרים
+            await customersService.addExpenseToCustomer(+customerId!, {
+                expenseTypeId: 1,
+                chomarimCategory: expenseCategory.trim(),
                 amount: expenseAmount,
                 updateDate: new Date().toISOString().split("T")[0],
-            };
-            
-            console.log("Sending expense data:", expenseData); // לוג לדיבוג
-            
-            await customersService.addExpenseToCustomer(+customerId!, expenseData);
+            });
             toast.success("הוצאה נוספה בהצלחה");
             setExpenseAmount(undefined);
             setExpenseCategory("");
             getCustomerData();
         } catch (err: any) {
-            console.error("Error adding expense:", err);
-            toast.error("Failed to add expense: " + err.message);
+            toast.error("לא הצלחנו להוסיף הוצאה");
         }
     };
 
-    // פונקציה למחיקת מסמך
     const deleteDocument = async (documentId: number, documentName: string) => {
-        if (!window.confirm(`האם אתה בטוח שברצונך למחוק את המסמך "${documentName}"?`)) {
-            return;
-        }
+        if (!window.confirm(`האם למחוק את המסמך "${documentName}"?`)) return;
 
         setDeletingDocumentId(documentId);
-        
+
         try {
             const result = await customersService.deleteDocument(+customerId!, documentId);
-            
             if (result.success) {
                 toast.success(result.message || "המסמך נמחק בהצלחה");
-                // רענון נתוני הלקוח לאחר מחיקה מוצלחת
                 getCustomerData();
             } else {
-                toast.error(result.message || "שגיאה במחיקת המסמך");
+                toast.error(result.message || "לא הצלחנו למחוק את המסמך");
             }
         } catch (error: any) {
-            console.error("Error deleting document:", error);
-            toast.error(error.message || "שגיאה במחיקת המסמך");
+            toast.error(error.message || "לא הצלחנו למחוק את המסמך");
         } finally {
             setDeletingDocumentId(null);
         }
     };
 
-    const totalPayments = customerData?.payments?.reduce((sum, p) => sum + p.amount, 0) || 0;
-    const totalExpenses = customerData?.expenses?.reduce((sum, e) => sum + e.amount, 0) || 0;
+    const totalPayments = customerData?.payments?.reduce((sum, p) => sum + Number(p.amount), 0) || 0;
+    const totalExpenses = customerData?.expenses?.reduce((sum, e) => sum + Number(e.amount), 0) || 0;
     const balance = totalPayments - totalExpenses;
+
+    if (!customerData) {
+        return <div className="CustomerPage"><div className="customer-loading">טוען את תיק הלקוח...</div></div>;
+    }
 
     return (
         <div className="CustomerPage">
-            {customerData ? (
-                <div className="customer-details" key={customerData.customer.customerId}>
-                    <h2>{customerData.customer.name}</h2>
-                    <p><strong>כתובת:</strong> {customerData.customer.adress}</p>
-                    <p><strong>נייד:</strong> {customerData.customer.phoneNumber}</p>
-                    <p><strong>יתרה:</strong> {balance} ₪</p>
-                    <p><strong>סה"כ הכנסות:</strong> {totalPayments} ₪</p>
-                    <p><strong>סה"כ הוצאות:</strong> {totalExpenses} ₪</p>
+            <div className="customer-details" key={customerData.customer.customerId}>
+                <section className="customer-summary">
+                    <div className="customer-title">
+                        <span className={customerData.customer.customerStatus === 1 ? "status-pill active" : "status-pill waiting"}>
+                            {customerData.customer.customerStatus === 1 ? "פעיל" : "בהמתנה"}
+                        </span>
+                        <h2>{customerData.customer.name}</h2>
+                        <p>תיק לקוח אישי ליוסי, עם תמונת מצב כספית ומסמכים במקום אחד.</p>
+                    </div>
 
-                    {/* Payments and Expenses Sections */}
-                    <div className="payments-expenses">
-                        <div>
-                            <h3>הכנסות</h3>
-                            <form onSubmit={addPayment}>
-                                <input
-                                    type="number"
-                                    required
-                                    placeholder="סכום הכנסה"
-                                    value={paymentAmount ?? ""}
-                                    onChange={(e) => setPaymentAmount(+e.target.value)}
-                                />
-                                <div className={"button-wrap"}>
+                    <div className="summary-grid">
+                        <div className="summary-card balance">
+                            <span>יתרה</span>
+                            <strong className={balance >= 0 ? "positive" : "negative"}>{currencyFormatter.format(balance)}</strong>
+                        </div>
+                        <div className="summary-card">
+                            <span>סה"כ הכנסות</span>
+                            <strong>{currencyFormatter.format(totalPayments)}</strong>
+                        </div>
+                        <div className="summary-card">
+                            <span>סה"כ הוצאות</span>
+                            <strong>{currencyFormatter.format(totalExpenses)}</strong>
+                        </div>
+                        <div className="summary-card">
+                            <span>מסמכים</span>
+                            <strong>{customerData.documents.length}</strong>
+                        </div>
+                    </div>
+
+                    <div className="contact-strip">
+                        <div><span>כתובת</span><strong>{customerData.customer.adress || "לא צוינה"}</strong></div>
+                        <div><span>נייד</span><strong>{customerData.customer.phoneNumber || "לא צוין"}</strong></div>
+                    </div>
+                </section>
+
+                <div className="payments-expenses">
+                    <div>
+                        <h3>הכנסות</h3>
+                        <form onSubmit={addPayment}>
+                            <input
+                                type="number"
+                                required
+                                min="1"
+                                placeholder="סכום הכנסה"
+                                value={paymentAmount ?? ""}
+                                onChange={(e) => setPaymentAmount(+e.target.value)}
+                            />
+                            <div className="button-wrap">
+                                <Tooltip title="הוספת הכנסה לתיק הלקוח">
                                     <button type="submit">הוספה</button>
-                                </div>
-                            </form>
-                            <table>
-                                <thead>
+                                </Tooltip>
+                            </div>
+                        </form>
+                        <table>
+                            <thead>
                                 <tr>
-                                <th>סכום</th>
+                                    <th>סכום</th>
                                     <th>תאריך</th>
                                     <th>סטטוס</th>
                                 </tr>
-                                </thead>
-                                <tbody>
+                            </thead>
+                            <tbody>
                                 {customerData.payments?.length ? (
                                     customerData.payments.map((payment) => (
                                         <tr key={payment.paymentId}>
-                                            <td>{payment.amount} ₪</td>
+                                            <td>{currencyFormatter.format(payment.amount)}</td>
                                             <td>{formatDate(payment.paymentDate)}</td>
                                             <td>{payment.isPaid ? "שולם" : "לא שולם"}</td>
                                         </tr>
                                     ))
                                 ) : (
-                                    <tr>
-                                        <td colSpan={3}>אין הכנסות.</td>
-                                    </tr>
+                                    <tr><td colSpan={3}>אין הכנסות להצגה</td></tr>
                                 )}
-                                </tbody>
-                            </table>
-                        </div>
+                            </tbody>
+                        </table>
+                    </div>
 
-                        <div>
-                            <h3>הוצאות</h3>
-                            <form onSubmit={addExpense}>
-                                <input
-                                    type="number"
-                                    required
-                                    placeholder="סכום הוצאה"
-                                    value={expenseAmount ?? ""}
-                                    onChange={(e) => setExpenseAmount(+e.target.value)}
-                                />
-                                <input
-                                    type="text"
-                                    required
-                                    placeholder="קטגוריה (למשל: חומר שחור, קבלן משנה)"
-                                    value={expenseCategory}
-                                    onChange={(e) => setExpenseCategory(e.target.value)}
-                                    maxLength={100}
-                                />
-                                <div className={"button-wrap"}>
+                    <div>
+                        <h3>הוצאות</h3>
+                        <form onSubmit={addExpense}>
+                            <input
+                                type="number"
+                                required
+                                min="1"
+                                placeholder="סכום הוצאה"
+                                value={expenseAmount ?? ""}
+                                onChange={(e) => setExpenseAmount(+e.target.value)}
+                            />
+                            <input
+                                type="text"
+                                required
+                                placeholder="קטגוריה"
+                                value={expenseCategory}
+                                onChange={(e) => setExpenseCategory(e.target.value)}
+                                maxLength={100}
+                            />
+                            <div className="button-wrap">
+                                <Tooltip title="הוספת הוצאה לתיק הלקוח">
                                     <button type="submit">הוספה</button>
-                                </div>
-                            </form>
-                            <table>
-                                <thead>
+                                </Tooltip>
+                            </div>
+                        </form>
+                        <table>
+                            <thead>
                                 <tr>
                                     <th>סכום</th>
                                     <th>קטגוריה</th>
                                     <th>תאריך</th>
                                 </tr>
-                                </thead>
-                                <tbody>
+                            </thead>
+                            <tbody>
                                 {customerData.expenses?.length ? (
                                     customerData.expenses.map((expense) => (
                                         <tr key={expense.chomarimId}>
-                                            <td>{expense.amount} ₪</td>
-                                            <td>{expense.chomarimCategory || 'לא צוין'}</td>
+                                            <td>{currencyFormatter.format(expense.amount)}</td>
+                                            <td>{expense.chomarimCategory || "לא צוין"}</td>
                                             <td>{formatDate(expense.updateDate)}</td>
                                         </tr>
                                     ))
                                 ) : (
-                                    <tr>
-                                        <td colSpan={3}>אין הוצאות.</td>
-                                    </tr>
+                                    <tr><td colSpan={3}>אין הוצאות להצגה</td></tr>
                                 )}
-                                </tbody>
-                            </table>
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
+                </div>
 
-                    {/* Documents Section */}
-                    <div className="payments-expenses documents">
-                        <div>
-                            <h3>מסמכים</h3>
-                            <FileUpload customerId={+customerId!} getCustomerData={getCustomerData}/>
+                <div className="payments-expenses documents">
+                    <div>
+                        <h3>מסמכים</h3>
+                        <FileUpload customerId={+customerId!} getCustomerData={getCustomerData} />
 
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>שם מסמך</th>
-                                        <th>תאריך</th>
-                                        <th>פעולות</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>שם מסמך</th>
+                                    <th>תאריך</th>
+                                    <th>פעולות</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                                 {customerData.documents.length > 0 ? (
                                     customerData.documents.map((document) => (
                                         <tr key={document.documentId}>
-                                            <td>{document.documentId}</td>
-                                            <td> 
-                                                <a 
-                                                    target={"_blank"} 
-                                                    href={'http://localhost:' + appConfig.port + "/uploads/" + document.filePath} 
+                                            <td>
+                                                <a
+                                                    target="_blank"
+                                                    href={`${appConfig.uploadsUrl}/${document.filePath}`}
                                                     title={document.documentName}
                                                     rel="noopener noreferrer"
                                                 >
@@ -244,38 +277,28 @@ export function CustomerPage(): JSX.Element {
                                             </td>
                                             <td>{formatDate(document.uploadDate)}</td>
                                             <td>
-                                                <button
-                                                    onClick={() => deleteDocument(document.documentId, document.documentName)}
-                                                    disabled={deletingDocumentId === document.documentId}
-                                                    className="delete-document-btn"
-                                                    style={{
-                                                        backgroundColor: deletingDocumentId === document.documentId ? '#ccc' : '#f44336',
-                                                        color: 'white',
-                                                        border: 'none',
-                                                        padding: '5px 10px',
-                                                        borderRadius: '3px',
-                                                        cursor: deletingDocumentId === document.documentId ? 'not-allowed' : 'pointer',
-                                                        fontSize: '12px'
-                                                    }}
-                                                >
-                                                    {deletingDocumentId === document.documentId ? 'מוחק...' : 'מחק'}
-                                                </button>
+                                                <Tooltip title="מחיקת מסמך מהלקוח">
+                                                    <span>
+                                                        <button
+                                                            onClick={() => deleteDocument(document.documentId, document.documentName)}
+                                                            disabled={deletingDocumentId === document.documentId}
+                                                            className="delete-document-btn"
+                                                        >
+                                                            {deletingDocumentId === document.documentId ? "מוחק..." : "מחק"}
+                                                        </button>
+                                                    </span>
+                                                </Tooltip>
                                             </td>
                                         </tr>
                                     ))
                                 ) : (
-                                    <tr>
-                                        <td colSpan={4}>אין מסמכים</td>
-                                    </tr>
+                                    <tr><td colSpan={3}>אין מסמכים להצגה</td></tr>
                                 )}
-                                </tbody>
-                            </table>
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            ) : (
-                <p>טוען לקוחות, נא המתן...</p>
-            )}
+            </div>
         </div>
     );
 }

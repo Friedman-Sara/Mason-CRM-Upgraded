@@ -1,0 +1,237 @@
+.BalanceReport {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.BalanceReport .report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.BalanceReport .eyebrow {
+  color: var(--primary-main);
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.BalanceReport h1 {
+  color: var(--gray-900);
+  font-size: 1.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.BalanceReport p {
+  color: var(--gray-600);
+  margin: 0;
+}
+
+.BalanceReport .report-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.BalanceReport .report-actions button {
+  background: var(--surface, #ffffff);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-200);
+  min-height: 42px;
+  box-shadow: none;
+}
+
+.BalanceReport .report-actions button:hover {
+  background: var(--primary-main);
+  color: white;
+  border-color: var(--primary-main);
+  transform: none;
+}
+
+.BalanceReport .period-toggle {
+  position: relative;
+  width: 176px;
+  padding: 0.25rem;
+  border-radius: var(--radius-full);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  isolation: isolate;
+}
+
+.BalanceReport .period-toggle::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  border-radius: var(--radius-full);
+  background: var(--primary-main);
+  transition: transform var(--transition-base);
+  z-index: -1;
+}
+
+.BalanceReport .period-toggle.months::before {
+  right: 4px;
+}
+
+.BalanceReport .period-toggle.years::before {
+  right: 4px;
+  transform: translateX(-100%);
+}
+
+.BalanceReport .period-toggle span {
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  color: var(--gray-600);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.BalanceReport .period-toggle.months span:first-child,
+.BalanceReport .period-toggle.years span:last-child {
+  color: white;
+}
+
+.BalanceReport .period-toggle:hover {
+  background: var(--surface, #ffffff);
+  color: inherit;
+}
+
+.BalanceReport .report-actions .refresh-action {
+  background: var(--gray-100);
+}
+
+.BalanceReport .report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.BalanceReport .report-summary > div,
+.BalanceReport .chart-panel {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.BalanceReport .report-summary > div {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.BalanceReport .report-summary span {
+  color: var(--gray-500);
+  font-size: 0.875rem;
+}
+
+.BalanceReport .report-summary strong {
+  color: var(--gray-900);
+  font-size: 1.25rem;
+}
+
+.BalanceReport .positive {
+  color: var(--success-dark) !important;
+}
+
+.BalanceReport .negative {
+  color: var(--error-dark) !important;
+}
+
+.BalanceReport .chart-panel {
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.BalanceReport .chart-label {
+  color: var(--gray-500);
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.BalanceReport .chart-frame {
+  width: 100%;
+  min-height: 360px;
+}
+
+.BalanceReport .chart-state {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  color: var(--gray-600);
+  text-align: center;
+  padding: 1rem;
+}
+
+.BalanceReport .chart-state.error {
+  color: var(--error-dark);
+}
+
+body.dark-mode .BalanceReport .report-actions button,
+body.dark-mode .BalanceReport .report-summary > div,
+body.dark-mode .BalanceReport .chart-panel {
+  background: #111827;
+}
+
+body.dark-mode .BalanceReport .report-actions button.active,
+body.dark-mode .BalanceReport .report-actions button:hover {
+  background: var(--primary-dark);
+}
+
+body.dark-mode .BalanceReport .period-toggle:hover {
+  background: #111827;
+}
+
+body.dark-mode .BalanceReport .period-toggle span {
+  color: var(--gray-500);
+}
+
+body.dark-mode .BalanceReport .period-toggle.months span:first-child,
+body.dark-mode .BalanceReport .period-toggle.years span:last-child {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .BalanceReport .report-header {
+    flex-direction: column;
+  }
+
+  .BalanceReport h1 {
+    font-size: 1.45rem;
+  }
+
+  .BalanceReport .report-actions,
+  .BalanceReport .report-actions button {
+    width: 100%;
+  }
+
+  .BalanceReport .period-toggle {
+    width: 100%;
+  }
+
+  .BalanceReport .report-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .BalanceReport .chart-panel {
+    padding: 0.5rem;
+  }
+
+  .BalanceReport .chart-frame {
+    overflow-x: auto;
+    min-height: 320px;
+  }
+
+  .BalanceReport .chart-frame svg {
+    min-width: 520px;
+  }
+}

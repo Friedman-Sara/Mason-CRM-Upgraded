@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import React, { useCallback, useState, useEffect } from "react";
+import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
 import appConfig from "../../../Utils/Config";
+import stickyNotesService from "../../../Services/sticky_notes_service";
 import {
     Dashboard,
     People,
@@ -15,7 +16,16 @@ import {
 
 function Sidebar(): JSX.Element {
     const [collapsed, setCollapsed] = useState(false);
-    const location = useLocation();
+    const [notesCount, setNotesCount] = useState(0);
+
+    const loadNotesCount = useCallback(async () => {
+        try {
+            const notes = await stickyNotesService.getAllStickyNotes();
+            setNotesCount(notes.filter(note => !note.is_deleted).length);
+        } catch (error) {
+            setNotesCount(0);
+        }
+    }, []);
 
     useEffect(() => {
         const handleToggle = () => {
@@ -25,6 +35,23 @@ function Sidebar(): JSX.Element {
         document.addEventListener('toggleSidebar', handleToggle);
         return () => document.removeEventListener('toggleSidebar', handleToggle);
     }, []);
+
+    useEffect(() => {
+        loadNotesCount();
+
+        const handleNotesChanged = (event: Event) => {
+            const customEvent = event as CustomEvent<{ count?: number }>;
+            if (typeof customEvent.detail?.count === "number") {
+                setNotesCount(customEvent.detail.count);
+                return;
+            }
+
+            loadNotesCount();
+        };
+
+        window.addEventListener("stickyNotesChanged", handleNotesChanged);
+        return () => window.removeEventListener("stickyNotesChanged", handleNotesChanged);
+    }, [loadNotesCount]);
 
     const menuItems = [
         {
@@ -55,7 +82,7 @@ function Sidebar(): JSX.Element {
             title: 'תזכורות',
             icon: <StickyNote2 />,
             route: appConfig.routes.notes,
-            badge: 5
+            badge: notesCount
         }
     ];
 
@@ -73,9 +100,9 @@ function Sidebar(): JSX.Element {
                             >
                                 <span className="sidebar-icon">{item.icon}</span>
                                 <span className="sidebar-text">{item.title}</span>
-                                {item.badge && (
+                                {item.badge ? (
                                     <span className="sidebar-badge">{item.badge}</span>
-                                )}
+                                ) : null}
                             </NavLink>
                         </li>
                     ))}

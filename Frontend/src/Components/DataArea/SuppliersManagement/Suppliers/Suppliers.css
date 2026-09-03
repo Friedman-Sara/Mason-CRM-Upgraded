@@ -12,7 +12,7 @@
 }
 
 .suppliers-header h2 {
-    color: #333;
+    color: var(--gray-900);
     margin: 0;
 }
 
@@ -36,7 +36,7 @@
 }
 
 .supplier-form-container {
-    background: white;
+    background: var(--surface, white);
     padding: 20px;
     border-radius: 8px;
     margin-bottom: 20px;
@@ -46,7 +46,7 @@
 .supplier-form h3 {
     margin-top: 0;
     margin-bottom: 20px;
-    color: #333;
+    color: var(--gray-900);
 }
 
 .form-group {
@@ -57,7 +57,7 @@
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #333;
+    color: var(--gray-700);
 }
 
 .form-control {
@@ -89,7 +89,7 @@
 .suppliers-table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
+    background: var(--surface, white);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     overflow: hidden;
@@ -103,13 +103,13 @@
 }
 
 .suppliers-table th {
-    background-color: #f8f9fa;
+    background-color: var(--gray-100);
     font-weight: 600;
-    color: #333;
+    color: var(--gray-900);
 }
 
 .suppliers-table tr:hover {
-    background-color: #f8f9fa;
+    background-color: var(--gray-50);
 }
 
 .actions {
@@ -176,7 +176,7 @@
     text-align: center;
     padding: 40px;
     font-size: 18px;
-    color: #666;
+    color: var(--gray-600);
 }
 
 .pagination {
@@ -189,7 +189,7 @@
 
 .page-info {
     font-size: 14px;
-    color: #666;
+    color: var(--gray-600);
 }
 
 /* Responsive */
@@ -252,7 +252,7 @@
 }
 
 .delete-confirm-modal {
-    background: white;
+    background: var(--surface, white);
     border-radius: 12px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     max-width: 500px;
@@ -302,7 +302,7 @@
 
 .delete-confirm-body p {
     margin: 0 0 10px 0;
-    color: #333;
+    color: var(--gray-700);
     font-size: 1rem;
     line-height: 1.5;
 }

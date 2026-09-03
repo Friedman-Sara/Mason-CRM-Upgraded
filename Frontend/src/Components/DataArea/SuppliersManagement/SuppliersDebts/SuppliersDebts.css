@@ -12,7 +12,7 @@
 }
 
 .suppliers-debts-header h2 {
-    color: #333;
+    color: var(--gray-900);
     margin: 0;
 }
 
@@ -43,7 +43,7 @@
 .debts-table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
+    background: var(--surface, white);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     overflow: hidden;
@@ -53,17 +53,18 @@
 .debts-table td {
     padding: 12px;
     text-align: right;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-800);
 }
 
 .debts-table th {
-    background-color: #f8f9fa;
+    background-color: var(--gray-50);
     font-weight: 600;
-    color: #333;
+    color: var(--gray-900);
 }
 
 .debts-table tr:hover {
-    background-color: #f8f9fa;
+    background-color: var(--gray-50);
 }
 
 .debts-table tr.paid {
@@ -166,7 +167,7 @@
     text-align: center;
     padding: 40px;
     font-size: 18px;
-    color: #666;
+    color: var(--gray-600);
 }
 
 .pagination {
@@ -179,7 +180,7 @@
 
 .page-info {
     font-size: 14px;
-    color: #666;
+    color: var(--gray-600);
 }
 
 /* Responsive */

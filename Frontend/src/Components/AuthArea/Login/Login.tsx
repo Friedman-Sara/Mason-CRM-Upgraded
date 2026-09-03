@@ -1,12 +1,12 @@
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import CredentialsModel from '../../../Models/CredentialsModel';
-import AuthService from '../../../Services/AuthService';
-import { toast } from 'react-toastify';
-import { NavLink, useNavigate } from 'react-router-dom';
-import appConfig from '../../../Utils/Config';
-import './Login.css';
-import { Business, Person, Lock } from '@mui/icons-material';
+import React from "react";
+import { useForm } from "react-hook-form";
+import CredentialsModel from "../../../Models/CredentialsModel";
+import AuthService from "../../../Services/AuthService";
+import { toast } from "react-toastify";
+import { NavLink, useNavigate } from "react-router-dom";
+import appConfig from "../../../Utils/Config";
+import "./Login.css";
+import { Business, Person, Lock } from "@mui/icons-material";
 
 function Login(): JSX.Element {
     const { register, handleSubmit, formState: { errors } } = useForm<CredentialsModel>();
@@ -15,29 +15,28 @@ function Login(): JSX.Element {
     async function send(credentials: CredentialsModel) {
         try {
             await AuthService.login(credentials);
-            toast.success('טוב שחזרת!');
-            setTimeout(() => navigate(appConfig.routes.dashboard), 1000);
+            toast.success("יוסי, טוב שחזרת");
+            setTimeout(() => navigate(appConfig.routes.dashboard), 600);
         } catch (error: any) {
-            toast.error(error.message);
+            toast.error(error.message || "לא הצלחנו להתחבר. בדוק שם משתמש וסיסמה ונסה שוב.");
         }
     }
 
     return (
         <div className="Login">
             <div className="login-container">
-                {/* Right Side - Form */}
                 <div className="login-form-section">
                     <div className="login-form-wrapper">
                         <div className="login-logo">
                             <div className="logo-icon-login">
-                                <Business sx={{ fontSize: 32, color: 'white' }} />
+                                <Business sx={{ fontSize: 32, color: "white" }} />
                             </div>
-                            <h2>Mason CRM</h2>
+                            <h2>Yossi CRM</h2>
                         </div>
 
                         <div className="login-header">
-                            <h1>ברוכים הבאים</h1>
-                            <p>התחבר לחשבון שלך כדי להמשיך</p>
+                            <h1>ברוך הבא, יוסי</h1>
+                            <p>המערכת האישית שלך לניהול לקוחות, ספקים ויתרות.</p>
                         </div>
 
                         <form onSubmit={handleSubmit(send)} className="login-form">
@@ -48,64 +47,63 @@ function Login(): JSX.Element {
                                     <input
                                         id="userName"
                                         type="text"
-                                        placeholder="הכנס את שם המשתמש"
+                                        placeholder="שם משתמש"
                                         autoComplete="username"
                                         autoFocus
-                                        {...register("userName", { required: "שדה חובה" })}
+                                        {...register("userName", { required: "יוסי, צריך למלא שם משתמש" })}
                                     />
                                 </div>
                                 {errors.userName && <span className="error-message">{errors.userName.message}</span>}
                             </div>
 
                             <div className="form-group">
-                                <label htmlFor="password">סיסמא</label>
+                                <label htmlFor="password">סיסמה</label>
                                 <div className="input-wrapper">
                                     <Lock className="input-icon" />
                                     <input
                                         id="password"
                                         type="password"
-                                        placeholder="הכנס את הסיסמא"
+                                        placeholder="סיסמה"
                                         autoComplete="current-password"
-                                        {...register("password", { required: "שדה חובה" })}
+                                        {...register("password", { required: "יוסי, צריך למלא סיסמה" })}
                                     />
                                 </div>
                                 {errors.password && <span className="error-message">{errors.password.message}</span>}
                             </div>
 
                             <button type="submit" className="btn-primary btn-login">
-                                התחבר
+                                התחברות
                             </button>
                         </form>
 
                         <div className="login-footer">
                             <p>
-                                אין לך חשבון?{' '}
-                                <NavLink to={appConfig.routes.register}>הירשם עכשיו</NavLink>
+                                אין לך חשבון?{" "}
+                                <NavLink to={appConfig.routes.register}>הרשמה</NavLink>
                             </p>
                         </div>
                     </div>
                 </div>
 
-                {/* Left Side - Branding */}
                 <div className="login-branding-section">
                     <div className="branding-content">
                         <div className="branding-icon">
-                            <Business sx={{ fontSize: 80, color: 'white' }} />
+                            <Business sx={{ fontSize: 80, color: "white" }} />
                         </div>
-                        <h2>מערכת ניהול לקוחות מתקדמת</h2>
-                        <p>נהל את העסק שלך בצורה חכמה ויעילה עם מערכת CRM המובילה</p>
+                        <h2>המרכז העסקי של יוסי</h2>
+                        <p>מקום אחד, נקי ומסודר, לניהול לקוחות, ספקים, מסמכים ותזרים.</p>
                         <div className="branding-features">
                             <div className="feature-item">
                                 <span className="feature-icon">✓</span>
-                                <span>ניהול לקוחות מתקדם</span>
+                                <span>לקוחות ופעילות במקום אחד</span>
                             </div>
                             <div className="feature-item">
                                 <span className="feature-icon">✓</span>
-                                <span>דוחות ויתרות בזמן אמת</span>
+                                <span>יתרות ודוחות ברורים</span>
                             </div>
                             <div className="feature-item">
                                 <span className="feature-icon">✓</span>
-                                <span>ממשק נוח וידידותי</span>
+                                <span>חוויה אישית ומהירה ליוסי</span>
                             </div>
                         </div>
                     </div>

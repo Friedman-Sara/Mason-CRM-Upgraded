@@ -1,0 +1,421 @@
+/* ============================================
+   Suppliers — List & Form
+   ============================================ */
+.suppliers {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    direction: rtl;
+}
+
+.suppliers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.suppliers-header h2 {
+    font-family: var(--font-display);
+    color: var(--gray-900, #1e1b16);
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.search-container {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-300, #d3ccbb);
+    border-radius: var(--radius-md, 12px);
+    font-size: 16px;
+    background: var(--gray-50, #faf8f4);
+    transition: all var(--transition-fast);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--brand-700, #135a49);
+    background: var(--surface, white);
+    box-shadow: 0 0 0 3px var(--brand-100, #e3f0ea);
+}
+
+.supplier-form-container {
+    background: var(--surface, white);
+    padding: 24px;
+    border-radius: var(--radius-lg, 18px);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200, #e6e1d5);
+    animation: riseIn 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.supplier-form h3 {
+    font-family: var(--font-display);
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--gray-900, #1e1b16);
+    font-size: 1.25rem;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--gray-700, #4a443a);
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-300, #d3ccbb);
+    border-radius: var(--radius-md, 10px);
+    font-size: 16px;
+    box-sizing: border-box;
+    background: var(--gray-50, #faf8f4);
+    transition: all var(--transition-fast);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--brand-700, #135a49);
+    background: var(--surface, white);
+    box-shadow: 0 0 0 3px var(--brand-100, #e3f0ea);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.suppliers-table-container {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-radius: var(--radius-lg, 18px);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200, #e6e1d5);
+}
+
+.suppliers-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface, white);
+}
+
+.suppliers-table th,
+.suppliers-table td {
+    padding: 14px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--gray-200, #e6e1d5);
+}
+
+.suppliers-table th {
+    background-color: var(--gray-100, #f2efe8);
+    font-weight: 600;
+    color: var(--gray-900, #1e1b16);
+    font-size: 0.85rem;
+}
+
+.suppliers-table tr:last-child td {
+    border-bottom: none;
+}
+
+.suppliers-table tr:hover td {
+    background-color: var(--brand-50, #f2f8f5);
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary {
+    background-color: var(--brand-700, #135a49);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-900, #0a332c);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--surface, white);
+    color: var(--gray-700, #4a443a);
+    border: 1px solid var(--gray-300, #d3ccbb);
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-100, #f2efe8);
+}
+
+.btn-info {
+    background-color: var(--brand-500, #278d76);
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: var(--brand-700, #135a49);
+}
+
+.btn-danger {
+    background-color: var(--error, #ae4430);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--error-dark, #8a3325);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: var(--gray-600, #675f52);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.page-info {
+    font-size: 14px;
+    color: var(--gray-600, #675f52);
+}
+
+/* Delete confirmation dialog */
+.delete-confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(20, 18, 14, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.delete-confirm-modal {
+    background: var(--surface, white);
+    border-radius: var(--radius-lg, 18px);
+    box-shadow: var(--shadow-lg);
+    max-width: 500px;
+    width: 90%;
+    margin: 20px;
+    overflow: hidden;
+    animation: modalSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideIn {
+    from { opacity: 0; transform: translateY(-16px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.delete-confirm-header {
+    padding: 20px 24px 0;
+    border-bottom: 1px solid var(--gray-200, #e6e1d5);
+    margin-bottom: 20px;
+}
+
+.delete-confirm-header h3 {
+    margin: 0;
+    color: var(--error, #ae4430);
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+}
+
+.delete-confirm-header h3::before {
+    content: '⚠️';
+    font-size: 1.15rem;
+}
+
+.delete-confirm-body {
+    padding: 0 24px 20px;
+    text-align: center;
+    direction: rtl;
+}
+
+.delete-confirm-body p {
+    margin: 0 0 10px 0;
+    color: var(--gray-700, #4a443a);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.delete-confirm-body strong {
+    color: var(--error, #ae4430);
+    font-size: 1.1rem;
+    display: block;
+    margin: 10px 0;
+    padding: 8px 12px;
+    background: var(--error-light, #f7e4dd);
+    border: 1px solid rgba(174, 68, 48, 0.25);
+    border-radius: var(--radius-sm, 8px);
+}
+
+.delete-warning {
+    background: var(--warning-light, #faf0d9) !important;
+    border: 1px solid rgba(176, 127, 42, 0.35) !important;
+    color: var(--warning-dark, #8c6520) !important;
+    padding: 12px !important;
+    border-radius: var(--radius-sm, 8px) !important;
+    margin: 15px 0 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+}
+
+.delete-confirm-actions {
+    padding: 20px 24px;
+    background: var(--gray-50, #faf8f4);
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.delete-confirm-actions .btn {
+    min-width: 100px;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.delete-confirm-actions .btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(174, 68, 48, 0.28);
+}
+
+/* Toasts */
+.error-toast {
+    background: var(--error-light, #f7e4dd);
+    border-right: 4px solid var(--error, #ae4430);
+    color: var(--error-dark, #8a3325);
+}
+
+.success-toast {
+    background: var(--success-light, #def2e6);
+    border-right: 4px solid var(--success, #1f8a5f);
+    color: var(--success-dark, #146b49);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .suppliers {
+        padding: 12px;
+    }
+
+    .suppliers-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .suppliers-header h2 {
+        text-align: center;
+    }
+
+    .supplier-form-container {
+        padding: 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .suppliers-table {
+        font-size: 13px;
+    }
+
+    .suppliers-table th,
+    .suppliers-table td {
+        padding: 10px 6px;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .btn-sm {
+        font-size: 11px;
+        padding: 6px 8px;
+        width: 100%;
+        min-height: 32px;
+    }
+
+    .delete-confirm-modal {
+        width: 95%;
+        margin: 10px;
+    }
+
+    .delete-confirm-header,
+    .delete-confirm-body,
+    .delete-confirm-actions {
+        padding: 15px 20px;
+    }
+
+    .delete-confirm-actions {
+        flex-direction: column;
+    }
+
+    .delete-confirm-actions .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .delete-warning {
+        font-size: 0.85rem !important;
+        padding: 10px !important;
+    }
+}

@@ -22,6 +22,11 @@
   min-height: 650px;
 }
 
+body.dark-mode .Login .login-container {
+  background: #111827;
+  border: 1px solid var(--gray-200);
+}
+
 /* Form Section */
 .Login .login-form-section {
   padding: 3rem 2.5rem;
@@ -117,13 +122,17 @@
 
 .Login .input-wrapper input {
   width: 100%;
-  padding: 0.875rem 1rem 0.875rem 3rem;
+  padding: 0.875rem 3rem 0.875rem 1rem;
   border: 1px solid var(--gray-300, #cbd5e1);
   border-radius: var(--radius-md);
   font-size: 1rem;
   transition: all var(--transition-base);
   direction: rtl;
   background-color: var(--gray-50, #f8fafc);
+}
+
+body.dark-mode .Login .input-wrapper input {
+  background-color: #0f172a;
 }
 
 .Login .input-wrapper input:hover {
@@ -298,16 +307,19 @@
 
 @media (max-width: 768px) {
   .Login {
-    padding: 0.5rem;
+    padding: 0;
+    align-items: stretch;
   }
 
   .Login .login-container {
     min-height: auto;
-    border-radius: var(--radius-md);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .Login .login-form-section {
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1rem;
+    min-height: 100vh;
   }
 
   .Login .login-header h1 {

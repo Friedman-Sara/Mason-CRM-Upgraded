@@ -5,7 +5,7 @@
   max-width: 600px;
   margin: 2rem auto;
   padding: 2rem;
-  background: white;
+  background: var(--surface, white);
   border-radius: 1rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   border: 1px solid var(--gray-200, #e2e8f0);
@@ -102,11 +102,22 @@
 /* Responsive */
 @media (max-width: 768px) {
   .AddCustomer {
-    margin: 1rem;
-    padding: 1.5rem;
+    margin: 0.25rem 0 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
   }
   
   .AddCustomer h2 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
+    margin-bottom: 1.25rem;
+    text-align: right;
+  }
+
+  .AddCustomer .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .AddCustomer .form-group button {
+    min-height: 44px;
   }
 }

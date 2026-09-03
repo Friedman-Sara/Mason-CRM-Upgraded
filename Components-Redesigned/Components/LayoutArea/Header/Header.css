@@ -1,0 +1,178 @@
+/* ============================================
+   Header — Top Bar
+   ============================================ */
+.Header {
+  background-color: var(--surface, white);
+  border-bottom: 1px solid var(--gray-200, #e6e1d5);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0;
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.Header .header-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Header Sections */
+.Header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.Header .header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.Header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+/* Menu toggle is not needed — mobile uses the bottom tab bar (Sidebar.css) */
+.Header .menu-toggle {
+  display: none;
+}
+
+/* Search Bar */
+.Header .search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--gray-50, #faf8f4);
+  border: 1px solid var(--gray-200, #e6e1d5);
+  border-radius: var(--radius-full);
+  padding: 0.625rem 1.25rem;
+  width: 100%;
+  max-width: 500px;
+  transition: all var(--transition-base);
+  margin: 0;
+}
+
+.Header .search-bar:focus-within {
+  background-color: var(--surface, white);
+  border-color: var(--brand-700, #135a49);
+  box-shadow: 0 0 0 3px var(--brand-100, #e3f0ea);
+}
+
+.Header .search-input {
+  flex: 1;
+  font-size: 0.938rem;
+  direction: rtl;
+}
+
+.Header .search-input input::placeholder {
+  color: var(--gray-400, #afa692);
+}
+
+/* Header Actions */
+.Header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--gray-200, #e6e1d5);
+}
+
+/* Auth Menu Styling */
+.Header .AuthMenu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  direction: rtl;
+}
+
+.Header .AuthMenu p,
+.Header .AuthMenu span {
+  font-size: 0.938rem;
+  margin: 0;
+  color: var(--gray-700, #4a443a);
+  font-weight: 500;
+}
+
+.Header .AuthMenu a {
+  text-decoration: none;
+  color: var(--brand-700, #135a49);
+  font-weight: 600;
+  transition: color var(--transition-base);
+}
+
+.Header .AuthMenu a:hover {
+  color: var(--brand-900, #0a332c);
+}
+
+.Header .AuthMenu button {
+  background-color: transparent;
+  color: var(--gray-700, #4a443a);
+  border: 1px solid var(--gray-300, #d3ccbb);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.Header .AuthMenu button:hover {
+  background-color: var(--gray-50, #faf8f4);
+  border-color: var(--gray-400, #afa692);
+  transform: none;
+  box-shadow: none;
+}
+
+.Header .AuthMenu button svg {
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .Header .header-center {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .Header {
+    height: 60px;
+    padding: 0;
+  }
+
+  .Header .header-container {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .Header .header-actions {
+    padding-left: 0.5rem;
+    border-left: none;
+    gap: 0.125rem;
+  }
+
+  .Header .AuthMenu p,
+  .Header .AuthMenu span {
+    display: none;
+  }
+
+  .Header .AuthMenu a:not(:has(button)) {
+    display: none;
+  }
+}

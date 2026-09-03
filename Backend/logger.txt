@@ -59,3 +59,5 @@ function toLocaleTimeString() { [native code] } 	 Route /ws not exist-----------
 function toLocaleTimeString() { [native code] } 	 Invalid credentials---------------------------------------
 function toLocaleTimeString() { [native code] } 	 Invalid credentials---------------------------------------
 function toLocaleTimeString() { [native code] } 	 Invalid credentials---------------------------------------
+function toLocaleTimeString() { [native code] } 	 Route /notes not exist---------------------------------------
+function toLocaleTimeString() { [native code] } 	 Route /favicon.ico not exist---------------------------------------

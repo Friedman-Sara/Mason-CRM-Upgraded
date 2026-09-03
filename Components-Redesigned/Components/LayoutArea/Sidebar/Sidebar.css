@@ -1,0 +1,277 @@
+/* ============================================
+   Sidebar — Desktop rail / Mobile bottom tab bar
+   ============================================ */
+.Sidebar {
+  position: fixed;
+  right: 0;
+  top: 70px;
+  height: calc(100vh - 70px);
+  width: 260px;
+  background-color: var(--surface, white);
+  border-left: 1px solid var(--gray-200, #e6e1d5);
+  box-shadow: -2px 0 8px rgba(30, 27, 22, 0.04);
+  transition: width var(--transition-base), transform var(--transition-base);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.Sidebar.collapsed {
+  width: 80px;
+}
+
+/* Sidebar Navigation */
+.Sidebar .sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 0;
+}
+
+/* Menu List */
+.Sidebar .sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.Sidebar .sidebar-menu li {
+  margin-bottom: 0.25rem;
+}
+
+/* Sidebar Links */
+.Sidebar .sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.875rem 1.25rem;
+  color: var(--gray-700, #4a443a);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  position: relative;
+  cursor: pointer;
+  gap: 1rem;
+  white-space: nowrap;
+  margin: 0 0.5rem;
+  border-radius: var(--radius-md);
+}
+
+.Sidebar .sidebar-link:hover {
+  background-color: var(--gray-50, #faf8f4);
+  color: var(--brand-800, #0e4438);
+}
+
+.Sidebar .sidebar-link.active {
+  background: var(--brand-100, #e3f0ea);
+  color: var(--brand-800, #0e4438);
+  font-weight: 600;
+}
+
+.Sidebar .sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 3px;
+  background: var(--accent-main, #b6892f);
+  border-radius: 0 3px 3px 0;
+}
+
+/* Sidebar Icon */
+.Sidebar .sidebar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.375rem;
+  min-width: 24px;
+  transition: transform var(--transition-fast);
+}
+
+.Sidebar .sidebar-link:hover .sidebar-icon {
+  transform: scale(1.08);
+}
+
+.Sidebar .sidebar-link.active .sidebar-icon {
+  color: var(--brand-700, #135a49);
+}
+
+/* Sidebar Text */
+.Sidebar .sidebar-text {
+  flex: 1;
+  font-size: 0.938rem;
+  font-weight: 500;
+  transition: opacity var(--transition-base);
+}
+
+.Sidebar.collapsed .sidebar-text {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* Sidebar Badge */
+.Sidebar .sidebar-badge {
+  background-color: var(--accent-main, #b6892f);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-full);
+  min-width: 20px;
+  text-align: center;
+  transition: opacity var(--transition-base);
+}
+
+.Sidebar.collapsed .sidebar-badge {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* Sidebar Footer */
+.Sidebar .sidebar-footer {
+  border-top: 1px solid var(--gray-200, #e6e1d5);
+  padding: 1rem 0 0.5rem;
+}
+
+/* Toggle Button (desktop only) */
+.Sidebar .sidebar-toggle {
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 48px;
+  background-color: var(--surface, white);
+  border: 1px solid var(--gray-200, #e6e1d5);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: -2px 0 8px rgba(30, 27, 22, 0.08);
+  color: var(--gray-600, #675f52);
+  padding: 0;
+}
+
+.Sidebar .sidebar-toggle:hover {
+  background-color: var(--brand-700, #135a49);
+  color: white;
+  border-color: var(--brand-700, #135a49);
+}
+
+.Sidebar .sidebar-toggle svg {
+  font-size: 1.25rem;
+}
+
+/* ============================================
+   Mobile: a proper bottom tab bar, not a drawer.
+   The client mainly uses this on a phone, so the
+   primary nav lives within thumb's reach at all times.
+   ============================================ */
+@media (max-width: 1024px) {
+  .Sidebar {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transform: none;
+    flex-direction: row;
+    border-left: none;
+    border-top: 1px solid var(--gray-200, #e6e1d5);
+    box-shadow: 0 -6px 20px rgba(30, 27, 22, 0.08);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .Sidebar.collapsed {
+    width: 100%;
+  }
+
+  .Sidebar .sidebar-nav {
+    flex-direction: row;
+    padding: 0;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .Sidebar .sidebar-menu {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .Sidebar .sidebar-menu li {
+    margin: 0;
+    flex: 1;
+    display: flex;
+  }
+
+  .Sidebar .sidebar-link {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.5rem 0.25rem 0.4rem;
+    margin: 0.4rem 0.3rem;
+    border-radius: var(--radius-sm);
+    min-height: 52px;
+  }
+
+  .Sidebar .sidebar-link.active::before {
+    right: 50%;
+    top: 0;
+    bottom: auto;
+    left: 50%;
+    width: 22px;
+    height: 3px;
+    transform: translateX(50%);
+    border-radius: 0 0 3px 3px;
+  }
+
+  .Sidebar .sidebar-icon {
+    font-size: 1.3rem;
+  }
+
+  .Sidebar.collapsed .sidebar-text,
+  .Sidebar .sidebar-text {
+    opacity: 1;
+    width: auto;
+    overflow: visible;
+    font-size: 0.66rem;
+    font-weight: 600;
+  }
+
+  .Sidebar .sidebar-badge {
+    position: absolute;
+    top: 2px;
+    right: calc(50% - 22px);
+    opacity: 1 !important;
+    width: auto !important;
+    min-width: 16px;
+    font-size: 0.65rem;
+    padding: 0 0.35rem;
+  }
+
+  .Sidebar .sidebar-footer,
+  .Sidebar .sidebar-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .Sidebar .sidebar-text {
+    font-size: 0.6rem;
+  }
+
+  .Sidebar .sidebar-link {
+    padding: 0.45rem 0.15rem 0.35rem;
+  }
+}

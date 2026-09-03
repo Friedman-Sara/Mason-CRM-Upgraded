@@ -1,0 +1,234 @@
+/* =====================================================================
+   YOSSI CRM — DESIGN SYSTEM
+   A quiet, confident visual language for a personal business CRM:
+   deep emerald + brushed brass on warm stone neutrals, a literary
+   Hebrew serif for headings against a clean sans for the interface.
+   This file only needs to be imported once — every component already
+   consumes these tokens via var(--token, fallback), so loading this
+   file is what turns the whole app from generic-SaaS-blue into the
+   new identity.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Assistant:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* ---------- Brand: deep emerald ---------- */
+  --brand-900: #0A332C;
+  --brand-800: #0E4438;
+  --brand-700: #135A49;   /* primary-main */
+  --brand-600: #1B7360;   /* primary hover / mid */
+  --brand-500: #278D76;
+  --brand-100: #E3F0EA;   /* tinted surfaces, active nav bg */
+  --brand-50:  #F2F8F5;
+
+  --primary-main: var(--brand-700);
+  --primary-dark: var(--brand-900);
+  --primary-100: var(--brand-100);
+  --accent-main: #B6892F;  /* brushed brass — used sparingly for highlights */
+  --accent-dark: #8F6B22;
+  --accent-light: #F4E9D2;
+
+  /* ---------- Neutrals: warm stone, not cold slate ---------- */
+  --gray-50:  #FAF8F4;
+  --gray-100: #F2EFE8;
+  --gray-200: #E6E1D5;
+  --gray-300: #D3CCBB;
+  --gray-400: #AFA692;
+  --gray-500: #8B8271;
+  --gray-600: #675F52;
+  --gray-700: #4A443A;
+  --gray-800: #322E27;
+  --gray-900: #1E1B16;
+
+  --surface: #FFFFFF;
+  --app-bg: var(--gray-50);
+  --ink: var(--gray-900);
+
+  /* ---------- Semantic ---------- */
+  --success: #1F8A5F;
+  --success-dark: #146B49;
+  --success-light: #DEF2E6;
+
+  --error: #AE4430;
+  --error-dark: #8A3325;
+  --error-light: #F7E4DD;
+
+  --warning: #B07F2A;
+  --warning-dark: #8C6520;
+  --warning-light: #FAF0D9;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  /* ---------- Elevation — warm, soft, never pitch-black ---------- */
+  --shadow-sm: 0 1px 2px rgba(30, 27, 22, 0.06), 0 1px 1px rgba(30, 27, 22, 0.04);
+  --shadow-md: 0 6px 16px rgba(30, 27, 22, 0.08), 0 2px 6px rgba(30, 27, 22, 0.05);
+  --shadow-lg: 0 20px 40px rgba(30, 27, 22, 0.12), 0 6px 12px rgba(30, 27, 22, 0.06);
+
+  /* ---------- Motion ---------- */
+  --transition-fast: 140ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 360ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---------- Type ---------- */
+  --font-display: 'Frank Ruhl Libre', 'David Libre', Georgia, serif;
+  --font-body: 'Assistant', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+/* Dark mode stays available (Header already toggles body.dark-mode) */
+body.dark-mode {
+  --surface: #22271F;
+  --app-bg: #171A15;
+  --gray-50: #1D2118;
+  --gray-100: #262B21;
+  --gray-200: #33392D;
+  --gray-900: #F4F1E9;
+  --ink: #F4F1E9;
+}
+
+/* ---------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--app-bg);
+  color: var(--gray-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+h1, h2, h3, .Login h1, .Login h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+/* Comfortable, brand-colored selection */
+::selection {
+  background: var(--brand-100);
+  color: var(--brand-900);
+}
+
+/* Slim, quiet scrollbars everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-300) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--gray-300);
+  border-radius: var(--radius-full);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Consistent, visible keyboard focus without ugly default rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Shared primitives used across several rewritten components
+   --------------------------------------------------------------------- */
+.btn-primary,
+button.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--brand-700);
+  color: #fff;
+  border: 1px solid var(--brand-700);
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.btn-primary:hover {
+  background: var(--brand-800);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary,
+button.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-secondary:hover {
+  background: var(--gray-100);
+  border-color: var(--gray-400);
+}
+
+/* One orchestrated entrance for freshly-mounted page sections.
+   Applied deliberately (not on every card) — see components below. */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-in > * {
+  animation: riseIn var(--transition-slow) both;
+}
+.stagger-in > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-in > *:nth-child(6) { animation-delay: 300ms; }

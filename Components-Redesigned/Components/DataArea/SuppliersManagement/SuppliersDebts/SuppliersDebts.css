@@ -1,0 +1,247 @@
+/* ============================================
+   Suppliers Debts — List
+   ============================================ */
+.suppliers-debts {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    direction: rtl;
+}
+
+.suppliers-debts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.suppliers-debts-header h2 {
+    font-family: var(--font-display);
+    color: var(--gray-900, #1e1b16);
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.search-container {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-300, #d3ccbb);
+    border-radius: var(--radius-md, 12px);
+    font-size: 16px;
+    background: var(--gray-50, #faf8f4);
+    transition: all var(--transition-fast);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--brand-700, #135a49);
+    background: var(--surface, white);
+    box-shadow: 0 0 0 3px var(--brand-100, #e3f0ea);
+}
+
+.debts-table-container {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-radius: var(--radius-lg, 18px);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200, #e6e1d5);
+}
+
+.debts-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface, white);
+}
+
+.debts-table th,
+.debts-table td {
+    padding: 14px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--gray-200, #e6e1d5);
+    color: var(--gray-800, #322e27);
+}
+
+.debts-table th {
+    background-color: var(--gray-100, #f2efe8);
+    font-weight: 600;
+    color: var(--gray-900, #1e1b16);
+    font-size: 0.85rem;
+}
+
+.debts-table tr:last-child td {
+    border-bottom: none;
+}
+
+.debts-table tr:hover td {
+    background-color: var(--brand-50, #f2f8f5);
+}
+
+.debts-table tr.paid {
+    background-color: var(--success-light, #def2e6);
+}
+
+.debts-table tr.unpaid {
+    background-color: var(--error-light, #f7e4dd);
+}
+
+.debts-table tr.paid td,
+.debts-table tr.unpaid td {
+    border-bottom-color: rgba(30, 27, 22, 0.06);
+}
+
+.debts-table .amount {
+    font-weight: 700;
+    color: var(--error, #ae4430);
+}
+
+.debts-table tr.paid .amount {
+    color: var(--success-dark, #146b49);
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius-full, 999px);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.status.paid {
+    background-color: var(--success, #1f8a5f);
+    color: white;
+}
+
+.status.unpaid {
+    background-color: var(--error, #ae4430);
+    color: white;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary {
+    background-color: var(--brand-700, #135a49);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-900, #0a332c);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--surface, white);
+    color: var(--gray-700, #4a443a);
+    border: 1px solid var(--gray-300, #d3ccbb);
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-100, #f2efe8);
+}
+
+.btn-success {
+    background-color: var(--success, #1f8a5f);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: var(--success-dark, #146b49);
+}
+
+.btn-danger {
+    background-color: var(--error, #ae4430);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--error-dark, #8a3325);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: var(--gray-600, #675f52);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.page-info {
+    font-size: 14px;
+    color: var(--gray-600, #675f52);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .suppliers-debts {
+        padding: 12px;
+    }
+
+    .suppliers-debts-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .suppliers-debts-header h2 {
+        text-align: center;
+    }
+
+    .debts-table {
+        font-size: 13px;
+    }
+
+    .debts-table th,
+    .debts-table td {
+        padding: 10px 6px;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .btn-sm {
+        font-size: 11px;
+        padding: 6px 8px;
+        width: 100%;
+        min-height: 32px;
+    }
+}
