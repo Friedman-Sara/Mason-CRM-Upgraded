@@ -1,10 +1,10 @@
 /* ============================================
-   Header Component - Professional SaaS Design
+   Header — Top Bar
    ============================================ */
 .Header {
   background-color: var(--surface, white);
-  border-bottom: 1px solid var(--gray-200, #e2e8f0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--gray-200, #e6e1d5);
+  box-shadow: var(--shadow-sm);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -47,7 +47,7 @@
   flex-shrink: 0;
 }
 
-/* Menu Toggle Button */
+/* Menu toggle is not needed — mobile uses the bottom tab bar (Sidebar.css) */
 .Header .menu-toggle {
   display: none;
 }
@@ -57,8 +57,8 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background-color: var(--gray-50, #f8fafc);
-  border: 1px solid var(--gray-200, #e2e8f0);
+  background-color: var(--gray-50, #faf8f4);
+  border: 1px solid var(--gray-200, #e6e1d5);
   border-radius: var(--radius-full);
   padding: 0.625rem 1.25rem;
   width: 100%;
@@ -68,9 +68,9 @@
 }
 
 .Header .search-bar:focus-within {
-  background-color: white;
-  border-color: var(--primary-main, #2563eb);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  background-color: var(--surface, white);
+  border-color: var(--brand-700, #135a49);
+  box-shadow: 0 0 0 3px var(--brand-100, #e3f0ea);
 }
 
 .Header .search-input {
@@ -80,7 +80,7 @@
 }
 
 .Header .search-input input::placeholder {
-  color: var(--gray-400, #94a3b8);
+  color: var(--gray-400, #afa692);
 }
 
 /* Header Actions */
@@ -89,7 +89,7 @@
   align-items: center;
   gap: 0.5rem;
   padding-left: 1rem;
-  border-left: 1px solid var(--gray-200, #e2e8f0);
+  border-left: 1px solid var(--gray-200, #e6e1d5);
 }
 
 /* Auth Menu Styling */
@@ -104,25 +104,25 @@
 .Header .AuthMenu span {
   font-size: 0.938rem;
   margin: 0;
-  color: var(--gray-700, #334155);
+  color: var(--gray-700, #4a443a);
   font-weight: 500;
 }
 
 .Header .AuthMenu a {
   text-decoration: none;
-  color: var(--primary-main, #2563eb);
-  font-weight: 500;
+  color: var(--brand-700, #135a49);
+  font-weight: 600;
   transition: color var(--transition-base);
 }
 
 .Header .AuthMenu a:hover {
-  color: var(--primary-dark, #1e40af);
+  color: var(--brand-900, #0a332c);
 }
 
 .Header .AuthMenu button {
   background-color: transparent;
-  color: var(--gray-700, #334155);
-  border: 1px solid var(--gray-300, #cbd5e1);
+  color: var(--gray-700, #4a443a);
+  border: 1px solid var(--gray-300, #d3ccbb);
   padding: 0.5rem 1rem;
   border-radius: var(--radius-md);
   font-weight: 500;
@@ -133,8 +133,8 @@
 }
 
 .Header .AuthMenu button:hover {
-  background-color: var(--gray-50, #f8fafc);
-  border-color: var(--gray-400, #94a3b8);
+  background-color: var(--gray-50, #faf8f4);
+  border-color: var(--gray-400, #afa692);
   transform: none;
   box-shadow: none;
 }
@@ -159,10 +159,6 @@
   .Header .header-container {
     padding: 0 1rem;
     gap: 1rem;
-  }
-
-  .Header .menu-toggle {
-    display: flex;
   }
 
   .Header .header-actions {

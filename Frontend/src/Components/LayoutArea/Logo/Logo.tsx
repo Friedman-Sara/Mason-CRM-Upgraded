@@ -11,7 +11,7 @@ function Logo(): JSX.Element {
                 <Business sx={{ fontSize: 32, color: 'white' }} />
             </div>
             <div className="logo-text">
-                <span className="logo-name">Yossi</span>
+                <span className="logo-name">Yosi</span>
                 <span className="logo-subtitle">CRM</span>
             </div>
         </NavLink>

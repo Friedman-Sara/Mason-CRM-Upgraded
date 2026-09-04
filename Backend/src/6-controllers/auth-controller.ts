@@ -2,6 +2,7 @@ import express, { NextFunction, Request, Response, request } from "express"
 import authLogic from "../5-logic/auth-logic"
 import CredentialsModel from "../4-models/CredentialsModel"
 import { UserModel } from "../4-models/UserModel"
+import tokens from "../2-utils/tokens"
 
 
 const router = express.Router()
@@ -26,6 +27,22 @@ const router = express.Router()
         next(error)
     }
 })
+
+router.patch("/auth/change-password", async(request: Request, response: Response, next: NextFunction) => {
+    try {
+        const userId = tokens.getUserIdFromToken(request);
+        if (!userId) {
+            return response.status(401).json({ message: "Unauthorized" });
+        }
+
+        const { currentPassword, newPassword } = request.body;
+        await authLogic.changePassword(userId, currentPassword, newPassword);
+        response.sendStatus(204);
+    } catch (error: any) {
+        next(error);
+    }
+})
+
 router.delete("/auth/logout/", async(request:Request, response:Response, next:NextFunction )=>{
     try {
         

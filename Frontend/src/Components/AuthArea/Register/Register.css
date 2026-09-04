@@ -1,3 +1,180 @@
+/* ============================================
+   Register — Brand-aligned sign-up
+   ============================================ */
 .Register {
-	
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gray-50, #faf8f4);
+  padding: 1.5rem;
+}
+
+.Register .register-container {
+  max-width: 460px;
+  width: 100%;
+  background: var(--surface, white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 3rem 2.5rem;
+  direction: rtl;
+  animation: riseIn var(--transition-slow) both;
+}
+
+.Register .register-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.Register .logo-icon-register {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(155deg, var(--brand-700, #135a49) 0%, var(--brand-900, #0a332c) 100%);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(19, 90, 73, 0.28);
+}
+
+.Register .register-logo h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--brand-800, #0e4438);
+  margin: 0;
+}
+
+.Register .register-header {
+  margin-bottom: 2rem;
+}
+
+.Register .register-header h1 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--gray-900, #1e1b16);
+  margin: 0 0 0.5rem 0;
+}
+
+.Register .register-header p {
+  font-size: 1rem;
+  color: var(--gray-600, #675f52);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.Register .register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.Register .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.Register .form-group label {
+  font-size: 0.938rem;
+  font-weight: 600;
+  color: var(--gray-700, #4a443a);
+}
+
+.Register .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.Register .input-icon {
+  position: absolute;
+  right: 1rem;
+  color: var(--gray-400, #afa692);
+  font-size: 1.25rem;
+  pointer-events: none;
+}
+
+.Register .input-wrapper input {
+  width: 100%;
+  padding: 0.875rem 3rem 0.875rem 1rem;
+  border: 1px solid var(--gray-300, #d3ccbb);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  direction: rtl;
+  background-color: var(--gray-50, #faf8f4);
+}
+
+.Register .input-wrapper input:hover {
+  border-color: var(--gray-400, #afa692);
+  background-color: var(--surface, white);
+}
+
+.Register .input-wrapper input:focus {
+  outline: none;
+  border-color: var(--brand-700, #135a49);
+  background-color: var(--surface, white);
+  box-shadow: 0 0 0 3px var(--brand-100, #e3f0ea);
+}
+
+.Register .error-message {
+  font-size: 0.813rem;
+  color: var(--error, #ae4430);
+  margin-top: 0.25rem;
+}
+
+.Register .btn-register {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.Register .register-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.Register .register-footer p {
+  font-size: 0.938rem;
+  color: var(--gray-600, #675f52);
+  margin: 0;
+}
+
+.Register .register-footer a {
+  color: var(--brand-700, #135a49);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.Register .register-footer a:hover {
+  color: var(--brand-900, #0a332c);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .Register {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .Register .register-container {
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .Register .register-header h1 {
+    font-size: 1.5rem;
+  }
 }

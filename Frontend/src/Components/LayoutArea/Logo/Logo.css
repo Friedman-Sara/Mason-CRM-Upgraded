@@ -1,5 +1,5 @@
 /* ============================================
-   Logo Component - Modern Brand Identity
+   Logo — Brand Mark
    ============================================ */
 .Logo {
   display: flex;
@@ -16,44 +16,42 @@
 }
 
 .Logo .logo-icon {
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, var(--primary-main, #2563eb) 0%, var(--accent-main, #0ea5e9) 100%);
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(155deg, var(--brand-700, #135a49) 0%, var(--brand-900, #0a332c) 100%);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 12px rgba(19, 90, 73, 0.28);
   transition: all var(--transition-base);
 }
 
 .Logo:hover .logo-icon {
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 6px 16px rgba(19, 90, 73, 0.35);
   transform: scale(1.05);
 }
 
 .Logo .logo-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .Logo .logo-name {
-  font-size: 1.5rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--primary-main, #2563eb) 0%, var(--accent-main, #0ea5e9) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.5px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--brand-800, #0e4438);
+  letter-spacing: -0.01em;
 }
 
 .Logo .logo-subtitle {
-  font-size: 0.75rem;
+  font-size: 0.688rem;
   font-weight: 600;
-  color: var(--gray-500, #64748b);
+  color: var(--accent-main, #b6892f);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
 /* Responsive */
@@ -63,7 +61,7 @@
   }
 
   .Logo .logo-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
 }

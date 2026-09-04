@@ -60,6 +60,34 @@ async function login(credentials: CredentialsModel): Promise<string> {
     return tokens.getNewToken(user)
 
 }
+
+async function changePassword(userId: number, currentPassword: string, newPassword: string): Promise<void> {
+    if (!currentPassword || !newPassword) {
+        throw new ValidationErrorModel("Current password and new password are required");
+    }
+
+    if (newPassword.length < 4 || newPassword.length > 20) {
+        throw new ValidationErrorModel("Password must be 4-20 characters");
+    }
+
+    const sql = `SELECT * FROM user WHERE userId = ?`;
+    const users = await dal.execute(sql, [userId]);
+
+    if (users.length === 0) {
+        throw new UnauthorizedErrorModel("User not found");
+    }
+
+    const user = users[0];
+    const isPasswordValid = await bcrypt.compare(currentPassword, user.password);
+
+    if (!isPasswordValid) {
+        throw new UnauthorizedErrorModel("Current password is incorrect");
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+    await dal.execute(`UPDATE user SET password = ? WHERE userId = ?`, [hashedPassword, userId]);
+}
+
 async function isUsernameTaken(userName: string): Promise<boolean> {
     const sql = `SELECT COUNT(*) AS count FROM user WHERE userName = ?`;
     const rows = await dal.execute(sql, [userName]);
@@ -70,5 +98,6 @@ async function isUsernameTaken(userName: string): Promise<boolean> {
 export default {
     register,
     login,
+    changePassword,
     isUsernameTaken
 }

@@ -1,25 +1,80 @@
+/* ============================================
+   404 — Page Not Found
+   ============================================ */
 .PageNotFound {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 70px);
-    background-color: var(--gray-50, #f5f5f5);
-    color: var(--gray-800);
-    flex-direction: column;
-  }
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  background-color: var(--app-bg, #faf8f4);
+  color: var(--gray-800, #322e27);
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  direction: rtl;
+}
 
-  .PageNotFound .illustration {
-    width: min(700px, 90vw);
-    height: min(700px, 60vh);
-    background-image: url('https://internetdevels.com/sites/default/files/public/blog_preview/404_page_cover.jpg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-  }
+.PageNotFound .illustration {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--brand-100, #e3f0ea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+  position: relative;
+}
+
+.PageNotFound .illustration::before {
+  content: '404';
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--brand-700, #135a49);
+  letter-spacing: 0.02em;
+}
+
+.PageNotFound .illustration::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 1px dashed var(--brand-500, #278d76);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.PageNotFound h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gray-900, #1e1b16);
+  margin: 0 0 0.5rem;
+}
+
+.PageNotFound p {
+  color: var(--gray-600, #675f52);
+  margin: 0 0 1.5rem;
+  max-width: 360px;
+}
+
+.PageNotFound a.btn-primary {
+  text-decoration: none;
+}
 
 @media (max-width: 768px) {
   .PageNotFound {
     min-height: calc(100vh - 60px);
-    padding: 1rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .PageNotFound .illustration {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 1.25rem;
+  }
+
+  .PageNotFound .illustration::before {
+    font-size: 1.6rem;
   }
 }

@@ -35,6 +35,7 @@ class Config {
     // Authentication APIs
     public registerUrl = `${this.baseUrl}/auth/register`
     public loginUrl = `${this.baseUrl}/auth/login`
+    public changePasswordUrl = `${this.baseUrl}/auth/change-password`
     public logoutUrl = `${this.baseUrl}/auth/logout`
     public refreshTokenUrl = `${this.baseUrl}/auth/refresh-token`
 
@@ -66,6 +67,7 @@ class Config {
         login: '/auth/login',
         register: '/auth/register',
         logout: '/auth/logout',
+        changePassword: '/auth/change-password',
         
         // Main areas
         dashboard: '/dashboard',

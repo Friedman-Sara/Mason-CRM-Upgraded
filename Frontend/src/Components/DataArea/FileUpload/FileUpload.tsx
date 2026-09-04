@@ -1,15 +1,17 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import axios from "axios";
+import "./FileUpload.css";
 
 interface FileUploadProps {
     customerId?: number;
     getCustomerData: () => void;
 }
 
-
 export function FileUpload({ customerId, getCustomerData }: FileUploadProps): JSX.Element {
     const [file, setFile] = useState<File | null>();
-    const [uploadProgress, setUploadProgress] = useState<number>(0);
+    const [isDragActive, setIsDragActive] = useState(false);
+    const [isUploading, setIsUploading] = useState(false);
+    const inputRef = useRef<HTMLInputElement>(null);
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.files && event.target.files.length > 0) {
@@ -17,45 +19,61 @@ export function FileUpload({ customerId, getCustomerData }: FileUploadProps): JS
         }
     };
 
+    const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+        event.preventDefault();
+        setIsDragActive(false);
+        if (event.dataTransfer.files && event.dataTransfer.files.length > 0) {
+            setFile(event.dataTransfer.files[0]);
+        }
+    };
+
     const handleFileUpload = async (event: React.FormEvent) => {
         event.preventDefault();
-        if (!file) {
-            alert("Please select a file to upload");
-            return;
-        }
+        if (!file) return;
 
         const formData = new FormData();
         formData.append("file", file);
 
         try {
-            const response = await axios.post(`http://localhost:3002/api/customer/${customerId}/upload`, formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data",
-                }
+            setIsUploading(true);
+            await axios.post(`http://localhost:3002/api/customer/${customerId}/upload`, formData, {
+                headers: { "Content-Type": "multipart/form-data" }
             });
 
             getCustomerData();
-            console.log("File path from server: ", response.data.filePath);
             setFile(null);
-            (document.querySelector("input[type='file']") as HTMLInputElement).value = "";
+            if (inputRef.current) inputRef.current.value = "";
         } catch (error: any) {
             console.log(`Error uploading file: ${error.message}`);
         } finally {
-            setUploadProgress(0);
-            setFile(null);
+            setIsUploading(false);
         }
     };
 
     return (
-        <div>
-            {/*<h3>Upload a File</h3>*/}
+        <div className="FileUpload">
             <form onSubmit={handleFileUpload}>
-                <input type="file" onChange={handleFileChange}/>
-                <button type="submit" disabled={!file}>
-                    העלאה
+                <label
+                    className={`drag-drop-zone ${isDragActive ? "active" : ""} ${file ? "has-file" : ""}`}
+                    onDragOver={(event) => { event.preventDefault(); setIsDragActive(true); }}
+                    onDragLeave={() => setIsDragActive(false)}
+                    onDrop={handleDrop}
+                >
+                    <input
+                        ref={inputRef}
+                        type="file"
+                        onChange={handleFileChange}
+                        className="file-input"
+                    />
+                    <div className="drop-icon" aria-hidden="true">⇪</div>
+                    <p className="drop-title">{file ? file.name : "גררו קובץ לכאן או לחצו לבחירה"}</p>
+                    <p className="drop-hint">מסמכים, תמונות או קבצי PDF</p>
+                </label>
+
+                <button type="submit" className="btn-primary upload-btn" disabled={!file || isUploading}>
+                    {isUploading ? "מעלה..." : "העלאה"}
                 </button>
             </form>
-            {uploadProgress > 0 && <p>Uploading... {uploadProgress}%</p>}
         </div>
     );
 }

@@ -5,6 +5,7 @@ import PageNotFound from "../PageNotFound/PageNotFound";
 import  Login  from "../../AuthArea/Login/Login";
 import Logout from "../../AuthArea/Logout/Logout";
 import Register from "../../AuthArea/Register/Register";
+import ChangePassword from "../../AuthArea/ChangePassword/ChangePassword";
 import { CustomersList } from "../../DataArea/CustomersList/CustomersList";
 import { CustomerPage } from "../../DataArea/CustomerPage/CustomerPage";
 import { AddCustomer } from "../../DataArea/AddCustomer/AddCustomer";
@@ -21,6 +22,7 @@ function Routing(): JSX.Element {
                 <Route path="/auth/login" element={<Login />} />
                 <Route path="/auth/register" element={<Register />} />
                 <Route path="/auth/logout" element={<Logout />} />
+                <Route path="/auth/change-password" element={<ChangePassword />} />
                 
                 {/* Main Dashboard/Home */}
                 <Route path="/dashboard" element={<Home />} />

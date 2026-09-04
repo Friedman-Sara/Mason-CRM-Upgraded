@@ -5,7 +5,7 @@ class CredentialsModel {
     public password: string;
 
     public constructor(credentials: CredentialsModel) {
-        this.userName = credentials.userName;
+        this.userName = credentials.userName || "yosi";
         this.password = credentials.password;
     }
 

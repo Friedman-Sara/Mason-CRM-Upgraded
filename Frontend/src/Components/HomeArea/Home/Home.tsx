@@ -87,7 +87,7 @@ function Home(): JSX.Element {
             change: "מעודכן עכשיו",
             isPositive: true,
             icon: <People />,
-            color: "#2563eb"
+            color: "#135A49"
         },
         {
             title: "לקוחות פעילים",
@@ -95,7 +95,7 @@ function Home(): JSX.Element {
             change: `${numberFormatter.format(Math.max(dashboardStats.totalCustomers - dashboardStats.activeCustomers, 0))} בהמתנה`,
             isPositive: true,
             icon: <TrendingUp />,
-            color: "#10b981"
+            color: "#1F8A5F"
         },
         {
             title: "ספקים",
@@ -103,7 +103,7 @@ function Home(): JSX.Element {
             change: "ברשימת הספקים",
             isPositive: true,
             icon: <Business />,
-            color: "#f59e0b"
+            color: "#B6892F"
         },
         {
             title: "יתרה מצטברת",
@@ -111,7 +111,7 @@ function Home(): JSX.Element {
             change: "לפי הדוח השנתי",
             isPositive: dashboardStats.openBalance >= 0,
             icon: <AttachMoney />,
-            color: "#8b5cf6"
+            color: "#0A332C"
         }
     ];
 
@@ -121,28 +121,28 @@ function Home(): JSX.Element {
             description: "הוספת לקוח למערכת",
             icon: <PersonAdd />,
             route: appConfig.routes.customerNew,
-            color: "#2563eb"
+            color: "#135A49"
         },
         {
             title: "ניהול לקוחות",
             description: "צפייה ועריכת לקוחות",
             icon: <People />,
             route: appConfig.routes.customers,
-            color: "#10b981"
+            color: "#1F8A5F"
         },
         {
             title: "ניהול ספקים",
             description: "ספקים וחובות במקום אחד",
             icon: <Business />,
             route: appConfig.routes.suppliers,
-            color: "#f59e0b"
+            color: "#B6892F"
         },
         {
             title: "דוחות",
             description: "מעקב כספי ויתרות",
             icon: <Assignment />,
             route: appConfig.routes.balanceReport,
-            color: "#8b5cf6"
+            color: "#0A332C"
         }
     ];
 

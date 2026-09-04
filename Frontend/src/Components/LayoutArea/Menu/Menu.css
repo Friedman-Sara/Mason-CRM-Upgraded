@@ -1,11 +1,11 @@
 /* ============================================
-   Menu Component - Modern Navigation
+   Menu — Legacy horizontal nav (kept for compatibility)
    ============================================ */
 .Menu {
-  background-color: var(--gray-100, #f1f5f9);
-  border-bottom: 1px solid var(--gray-200, #e2e8f0);
+  background-color: var(--gray-100, #f2efe8);
+  border-bottom: 1px solid var(--gray-200, #e6e1d5);
   padding: 0.75rem 0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   direction: rtl;
   position: sticky;
   top: 72px;
@@ -24,26 +24,26 @@
 }
 
 .Menu a {
-  color: var(--gray-700, #334155);
+  color: var(--gray-700, #4a443a);
   text-decoration: none;
   padding: 0.625rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   font-weight: 500;
   font-size: 0.938rem;
-  transition: all 0.2s ease;
+  transition: all var(--transition-fast);
   position: relative;
 }
 
 .Menu a:hover {
-  background-color: var(--gray-200, #e2e8f0);
-  color: var(--primary-main, #2563eb);
+  background-color: var(--gray-200, #e6e1d5);
+  color: var(--brand-800, #0e4438);
 }
 
 .Menu a.active {
   background-color: var(--surface, white);
-  color: var(--primary-main, #2563eb);
+  color: var(--brand-800, #0e4438);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
 }
 
 .Menu a.active::after {
@@ -54,11 +54,11 @@
   transform: translateX(-50%);
   width: 50%;
   height: 2px;
-  background-color: var(--primary-main, #2563eb);
+  background-color: var(--accent-main, #b6892f);
 }
 
 .Menu span {
-  color: var(--gray-400, #94a3b8);
+  color: var(--gray-400, #afa692);
   margin: 0 0.5rem;
   user-select: none;
 }
@@ -68,17 +68,17 @@
   .Menu {
     padding: 0.5rem 0;
   }
-  
+
   .Menu .container {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .Menu a {
     text-align: center;
     padding: 0.75rem 1rem;
   }
-  
+
   .Menu span {
     display: none;
   }

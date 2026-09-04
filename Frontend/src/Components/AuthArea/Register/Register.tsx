@@ -1,63 +1,94 @@
-import { Button, TextField, Box, Typography, Container } from '@mui/material';
-import { useForm } from 'react-hook-form';
-import authService from '../../../Services/AuthService';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { useNavigate, NavLink } from 'react-router-dom';
-import appConfig from '../../../Utils/Config';
+import React from "react";
+import { useForm } from "react-hook-form";
+import AuthService from "../../../Services/AuthService";
+import { toast } from "react-toastify";
+import { NavLink, useNavigate } from "react-router-dom";
+import appConfig from "../../../Utils/Config";
+import "./Register.css";
+import { Business, Person, Lock } from "@mui/icons-material";
+
+interface RegisterForm {
+    userName: string;
+    password: string;
+}
 
 function Register(): JSX.Element {
-    const { register, handleSubmit } = useForm();
+    const { register, handleSubmit, formState: { errors } } = useForm<RegisterForm>();
     const navigate = useNavigate();
 
-    async function send(user: any) {
+    async function send(user: RegisterForm) {
         try {
-            await authService.register(user);
-            toast.success('Welcome!');
-            setTimeout(() => navigate(appConfig.routes.dashboard), 2000);
+            await AuthService.register(user);
+            toast.success("ברוך הבא! החשבון נוצר בהצלחה");
+            setTimeout(() => navigate(appConfig.routes.dashboard), 800);
         } catch (error: any) {
-            toast.error(error.message);
+            toast.error(error.message || "יוסי, לא הצלחנו ליצור את החשבון");
         }
     }
 
     return (
-        <Container maxWidth="xs">
-            <Box sx={{ mt: 8, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                <Typography component="h1" variant="h5">
-                    Register
-                </Typography>
-                <Box component="form" onSubmit={handleSubmit(send)} sx={{ mt: 1 }}>
-                    <TextField
-                        margin="normal"
-                        required
-                        fullWidth
-                        label="userName"
-                        autoComplete="userName"
-                        autoFocus
-                        {...register('userName')}
-                    />
-                    <TextField
-                        margin="normal"
-                        required
-                        fullWidth
-                        label="Password"
-                        type="password"
-                        autoComplete="current-password"
-                        {...register('password')}
-                    />
-                    <Button
-                        type="submit"
-                        fullWidth
-                        variant="contained"
-                        sx={{ mt: 3, mb: 2 }}
-                    >
-                        Register
-                    </Button>
-                    <NavLink to="/login">Already have an account? Sign in</NavLink>
-                </Box>
-            </Box>
-            <ToastContainer />
-        </Container>
+        <div className="Register">
+            <div className="register-container">
+                <div className="register-form-wrapper">
+                    <div className="register-logo">
+                        <div className="logo-icon-register">
+                            <Business sx={{ fontSize: 32, color: "white" }} />
+                        </div>
+                        <h2>Yosi CRM</h2>
+                    </div>
+
+                    <div className="register-header">
+                        <h1>יצירת חשבון</h1>
+                        <p>הרשמה מהירה כדי להתחיל לנהל לקוחות, ספקים ויתרות במקום אחד.</p>
+                    </div>
+
+                    <form onSubmit={handleSubmit(send)} className="register-form">
+                        <div className="form-group">
+                            <label htmlFor="userName">שם משתמש</label>
+                            <div className="input-wrapper">
+                                <Person className="input-icon" />
+                                <input
+                                    id="userName"
+                                    type="text"
+                                    placeholder="שם משתמש"
+                                    autoComplete="username"
+                                    autoFocus
+                                    {...register("userName", { required: "צריך למלא שם משתמש" })}
+                                />
+                            </div>
+                            {errors.userName && <span className="error-message">{errors.userName.message}</span>}
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="password">סיסמה</label>
+                            <div className="input-wrapper">
+                                <Lock className="input-icon" />
+                                <input
+                                    id="password"
+                                    type="password"
+                                    placeholder="סיסמה"
+                                    autoComplete="new-password"
+                                    {...register("password", { required: "צריך למלא סיסמה" })}
+                                />
+                            </div>
+                            {errors.password && <span className="error-message">{errors.password.message}</span>}
+                        </div>
+
+                        <button type="submit" className="btn-primary btn-register">
+                            הרשמה
+                        </button>
+                    </form>
+
+                    <div className="register-footer">
+                        <p>
+                            כבר יש לך חשבון?{" "}
+                            <NavLink to={appConfig.routes.login}>התחברות</NavLink>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 }
+
 export default Register;

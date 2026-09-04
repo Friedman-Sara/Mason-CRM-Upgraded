@@ -27,6 +27,10 @@ class AuthService {
 
     }
 
+    public async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+        await axios.patch(appConfig.changePasswordUrl, { currentPassword, newPassword });
+    }
+
     public logout(): void {
         // const response = await axios.delete(appConfig.logoutUrl)
         authStore.dispatch({ type: AuthActionType.Logout })

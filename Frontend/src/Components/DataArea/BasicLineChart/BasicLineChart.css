@@ -179,7 +179,7 @@
 body.dark-mode .BalanceReport .report-actions button,
 body.dark-mode .BalanceReport .report-summary > div,
 body.dark-mode .BalanceReport .chart-panel {
-  background: #111827;
+  background: #262B21;
 }
 
 body.dark-mode .BalanceReport .report-actions button.active,
@@ -188,7 +188,7 @@ body.dark-mode .BalanceReport .report-actions button:hover {
 }
 
 body.dark-mode .BalanceReport .period-toggle:hover {
-  background: #111827;
+  background: #262B21;
 }
 
 body.dark-mode .BalanceReport .period-toggle span {

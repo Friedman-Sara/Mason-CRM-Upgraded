@@ -6,19 +6,30 @@ import { toast } from "react-toastify";
 import { NavLink, useNavigate } from "react-router-dom";
 import appConfig from "../../../Utils/Config";
 import "./Login.css";
-import { Business, Person, Lock } from "@mui/icons-material";
+import { Business, Lock } from "@mui/icons-material";
+
+type PasswordLoginForm = {
+    password: string;
+};
+
+const YOSI_USER_NAME = "yosi";
 
 function Login(): JSX.Element {
-    const { register, handleSubmit, formState: { errors } } = useForm<CredentialsModel>();
+    const { register, handleSubmit, formState: { errors } } = useForm<PasswordLoginForm>();
     const navigate = useNavigate();
 
-    async function send(credentials: CredentialsModel) {
+    async function send(formData: PasswordLoginForm) {
+        const credentials: CredentialsModel = {
+            userName: YOSI_USER_NAME,
+            password: formData.password
+        };
+
         try {
             await AuthService.login(credentials);
             toast.success("יוסי, טוב שחזרת");
             setTimeout(() => navigate(appConfig.routes.dashboard), 600);
         } catch (error: any) {
-            toast.error(error.message || "לא הצלחנו להתחבר. בדוק שם משתמש וסיסמה ונסה שוב.");
+            toast.error(error.message || "יוסי, הסיסמה לא נכונה. בדוק אותה ונסה שוב.");
         }
     }
 
@@ -31,7 +42,7 @@ function Login(): JSX.Element {
                             <div className="logo-icon-login">
                                 <Business sx={{ fontSize: 32, color: "white" }} />
                             </div>
-                            <h2>Yossi CRM</h2>
+                            <h2>Yosi CRM</h2>
                         </div>
 
                         <div className="login-header">
@@ -41,22 +52,6 @@ function Login(): JSX.Element {
 
                         <form onSubmit={handleSubmit(send)} className="login-form">
                             <div className="form-group">
-                                <label htmlFor="userName">שם משתמש</label>
-                                <div className="input-wrapper">
-                                    <Person className="input-icon" />
-                                    <input
-                                        id="userName"
-                                        type="text"
-                                        placeholder="שם משתמש"
-                                        autoComplete="username"
-                                        autoFocus
-                                        {...register("userName", { required: "יוסי, צריך למלא שם משתמש" })}
-                                    />
-                                </div>
-                                {errors.userName && <span className="error-message">{errors.userName.message}</span>}
-                            </div>
-
-                            <div className="form-group">
                                 <label htmlFor="password">סיסמה</label>
                                 <div className="input-wrapper">
                                     <Lock className="input-icon" />
@@ -65,6 +60,7 @@ function Login(): JSX.Element {
                                         type="password"
                                         placeholder="סיסמה"
                                         autoComplete="current-password"
+                                        autoFocus
                                         {...register("password", { required: "יוסי, צריך למלא סיסמה" })}
                                     />
                                 </div>

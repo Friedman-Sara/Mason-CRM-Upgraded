@@ -115,8 +115,8 @@ export function AddCustomer(): JSX.Element {
                 <div className="form-group">
                     <button
                         type="button"
+                        className="btn-cancel"
                         onClick={() => navigate(appConfig.routes.customers)}
-                        style={{ backgroundColor: "#6c757d" }}
                     >
                         ביטול
                     </button>

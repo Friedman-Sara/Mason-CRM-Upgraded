@@ -2,6 +2,7 @@ import Footer from "../Footer/Footer";
 import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import Routing from "../Routing/Routing";
+import "../../styles/design-system.css";
 import "./Layout.css";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";

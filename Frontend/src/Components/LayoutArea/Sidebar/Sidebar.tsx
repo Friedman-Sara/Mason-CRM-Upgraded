@@ -9,7 +9,7 @@ import {
     Business,
     Assessment,
     StickyNote2,
-    Settings,
+    LockReset,
     ChevronLeft,
     ChevronRight
 } from "@mui/icons-material";
@@ -83,6 +83,12 @@ function Sidebar(): JSX.Element {
             icon: <StickyNote2 />,
             route: appConfig.routes.notes,
             badge: notesCount
+        },
+        {
+            title: 'שינוי סיסמה',
+            icon: <LockReset />,
+            route: appConfig.routes.changePassword,
+            badge: null
         }
     ];
 
@@ -108,21 +114,6 @@ function Sidebar(): JSX.Element {
                     ))}
                 </ul>
 
-                <div className="sidebar-footer">
-                    <ul className="sidebar-menu">
-                        <li>
-                            <NavLink
-                                to="/settings"
-                                className={({ isActive }) =>
-                                    `sidebar-link ${isActive ? 'active' : ''}`
-                                }
-                            >
-                                <span className="sidebar-icon"><Settings /></span>
-                                <span className="sidebar-text">הגדרות</span>
-                            </NavLink>
-                        </li>
-                    </ul>
-                </div>
             </nav>
 
             <button

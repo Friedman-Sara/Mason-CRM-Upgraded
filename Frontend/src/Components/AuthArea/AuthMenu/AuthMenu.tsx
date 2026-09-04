@@ -42,7 +42,21 @@ function AuthMenu(): JSX.Element {
                     </Typography>
 
                     <NavLink to={appConfig.routes.logout}>
-                        <Button variant="outlined" size="small">
+                        <Button
+                            variant="outlined"
+                            size="small"
+                            sx={{
+                                borderColor: "var(--gray-300)",
+                                color: "var(--gray-700)",
+                                textTransform: "none",
+                                fontWeight: 600,
+                                "&:hover": {
+                                    borderColor: "var(--brand-700, #135A49)",
+                                    backgroundColor: "var(--brand-50, #F2F8F5)",
+                                    color: "var(--brand-800, #0E4438)"
+                                }
+                            }}
+                        >
                             <FaSignOutAlt className="mr-2" /> יציאה
                         </Button>
                     </NavLink>

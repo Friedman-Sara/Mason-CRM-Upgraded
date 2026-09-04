@@ -164,7 +164,7 @@ export function BasicLineChart(): JSX.Element {
               }]}
               series={[{
                 data: yValues,
-                color: currentBalance >= 0 ? "#2563eb" : "#ef4444",
+                color: currentBalance >= 0 ? "#135A49" : "#AE4430",
                 curve: "linear",
                 area: true,
                 label: "יתרה"

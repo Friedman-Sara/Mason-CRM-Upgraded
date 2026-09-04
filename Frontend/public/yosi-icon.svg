@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Yosi">
+  <defs>
+    <linearGradient id="brand" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b7360"/>
+      <stop offset="1" stop-color="#0a332c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#brand)"/>
+  <path d="M18 50V22.5L32 14l14 8.5V50h-9V38H27v12h-9Z" fill="#fff"/>
+  <path d="M25 28h5v5h-5v-5Zm9 0h5v5h-5v-5Z" fill="#135a49"/>
+</svg>

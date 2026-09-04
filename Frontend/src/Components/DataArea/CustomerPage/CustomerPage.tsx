@@ -15,6 +15,7 @@ export function CustomerPage(): JSX.Element {
     const [expenseAmount, setExpenseAmount] = useState<number | undefined>();
     const [expenseCategory, setExpenseCategory] = useState<string>("");
     const [deletingDocumentId, setDeletingDocumentId] = useState<number | null>(null);
+    const [documentPendingDelete, setDocumentPendingDelete] = useState<{ id: number; name: string } | null>(null);
 
     const currencyFormatter = useMemo(() => new Intl.NumberFormat("he-IL", {
         style: "currency",
@@ -91,15 +92,24 @@ export function CustomerPage(): JSX.Element {
         }
     };
 
-    const deleteDocument = async (documentId: number, documentName: string) => {
-        if (!window.confirm(`האם למחוק את המסמך "${documentName}"?`)) return;
+    const requestDeleteDocument = (documentId: number, documentName: string) => {
+        setDocumentPendingDelete({ id: documentId, name: documentName });
+    };
 
-        setDeletingDocumentId(documentId);
+    const cancelDeleteDocument = () => {
+        setDocumentPendingDelete(null);
+    };
+
+    const confirmDeleteDocument = async () => {
+        if (!documentPendingDelete) return;
+
+        setDeletingDocumentId(documentPendingDelete.id);
 
         try {
-            const result = await customersService.deleteDocument(+customerId!, documentId);
+            const result = await customersService.deleteDocument(+customerId!, documentPendingDelete.id);
             if (result.success) {
                 toast.success(result.message || "המסמך נמחק בהצלחה");
+                setDocumentPendingDelete(null);
                 getCustomerData();
             } else {
                 toast.error(result.message || "לא הצלחנו למחוק את המסמך");
@@ -280,7 +290,7 @@ export function CustomerPage(): JSX.Element {
                                                 <Tooltip title="מחיקת מסמך מהלקוח">
                                                     <span>
                                                         <button
-                                                            onClick={() => deleteDocument(document.documentId, document.documentName)}
+                                                            onClick={() => requestDeleteDocument(document.documentId, document.documentName)}
                                                             disabled={deletingDocumentId === document.documentId}
                                                             className="delete-document-btn"
                                                         >
@@ -299,6 +309,36 @@ export function CustomerPage(): JSX.Element {
                     </div>
                 </div>
             </div>
+
+            {documentPendingDelete && (
+                <div className="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="delete-document-title">
+                    <div className="confirm-dialog">
+                        <div className="confirm-icon">!</div>
+                        <div>
+                            <h3 id="delete-document-title">לאשר מחיקת מסמך?</h3>
+                            <p>יוסי, המסמך "{documentPendingDelete.name}" יוסר מתיק הלקוח.</p>
+                        </div>
+                        <div className="confirm-actions">
+                            <button
+                                type="button"
+                                className="confirm-secondary"
+                                onClick={cancelDeleteDocument}
+                                disabled={deletingDocumentId === documentPendingDelete.id}
+                            >
+                                ביטול
+                            </button>
+                            <button
+                                type="button"
+                                className="confirm-danger"
+                                onClick={confirmDeleteDocument}
+                                disabled={deletingDocumentId === documentPendingDelete.id}
+                            >
+                                {deletingDocumentId === documentPendingDelete.id ? "מוחק..." : "כן, למחוק"}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
